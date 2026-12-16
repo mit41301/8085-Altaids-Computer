@@ -1,5 +1,7 @@
 # 8085 Altaids Computer
 
+<img width="1041" height="694" alt="Github-1" src="https://github.com/user-attachments/assets/8ed4826d-5625-44f5-98c0-8ba9a23a3031" />
+
 The Altaids Computer Kit is a small single board computer, same as the Raspberry Pi, BeagleBone Black, and Arduino. It uses parts that would have been used in the late 1970s/early 1980s (so, no surface-mount!). When connected to a monitor it has the ability for program development.
 
 The Altaids Computer shows that retro-computing doesn't need to take up a lot of space. If you want to relive the early days of computing with a small 8085 computer board, go out and build your own Altaids Computer.
@@ -8,8 +10,6 @@ The Altaids Computer shows that retro-computing doesn't need to take up a lot of
 <img width="1203" height="903" alt="BLOCK" src="https://github.com/user-attachments/assets/6e4d23a8-b179-49e3-a15e-907bb16f94b8" />
 
 8085 was over shadowed by Z80 and other eight bit microprocessors. But it found a place in College and University. That may be one of the reason it lasted for long time. Since it is a microprocessor and not a microcontroller, it is very simple in hardware and very easy to understand.  
-
-<img width="1488" height="992" alt="8085" src="https://github.com/user-attachments/assets/9819b06c-a2d7-46a3-9c20-b4805497a527" />
 
 # Configuration:
 
