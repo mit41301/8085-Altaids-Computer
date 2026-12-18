@@ -31,7 +31,7 @@ command line: A85 altaidsRom.asm -l altaids.lst -o altaids.hex
 Since the Intel HEX file format is a standard one, we can use any compatible assembler for 8085. The assembler to assemble syntax may differ little bit. But the final HEX output remains the same.
 
 # ASMX cross-assembler 2.0
-There are few minor syntax differences between A85 and ASMX assembler. One advantage of ASMX over A85 is there is a CPU type declaration. If we specify CPU 8085, the assembler works for normal instrction set. If we declare the processor type as **CPU 8085U**, then the assembler supports the extended instructions of 8085. The intel HEX file generated have some difference. While downloading the HEX file into the target, the system will not come back to Monitor prompt. We need to press **CTRL+X** to come out and return back to the monitor.
+There are few minor syntax differences between A85 and ASMX assembler. One advantage of ASMX over A85 is there is a CPU type declaration. If we specify CPU 8085, the assembler works for normal instrction set. If we declare the processor type as **CPU 8085U**, then the assembler supports the extended instructions of 8085. The intel HEX file generated have some difference. While downloading the HEX file into the target, the system will not come back to Monitor prompt. We need to press **CTRL+X** to come out and return back to the monitor. After END of the program specify some address location to add the EOF for the HEX file.  
 
 https://www.retrotechnology.com/memship/asmx.zip  
 
