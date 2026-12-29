@@ -1,0 +1,4300 @@
+                        	TITLE	'8080 FIG-FORTH 1.1 VERSION A0 17SEP79'
+                        ;
+                        ;	FIG-FORTH  RELEASE 1.1  FOR THE 8080 PROCESSOR
+                        ;
+                        ;	ALL PUBLICATIONS OF THE FORTH INTEREST GROUP
+                        ;	ARE PUBLIC DOMAIN.  THEY MAY BE FURTHER
+                        ;	DISTRIBUTED BY THE INCLUSION OF THIS CREDIT
+                        ;	NOTICE:
+                        ;
+                        ;	THIS PUBLICATION HAS BEEN MADE AVAILABLE BY THE
+                        ;		     FORTH INTEREST GROUP
+                        ;		     P. O. BOX 1105
+                        ;		     SAN CARLOS, CA 94070
+                        ;
+                        ;	IMPLEMENTATION BY:
+                        ;		JOHN CASSADY
+                        ;                FOR THE FORTH IMPLEMENTATION TEAM (FIT) MARCH 1979
+                        ;	MODIFIED for CP/M by:
+                        ;	   	KIM HARRIS
+                        ;               FIT LIBRARIAN SEPT 1979
+                        ;	ACKNOWLEDGEMENTS:
+                        ;		GEORGE FLAMMER
+                        ;		ROBT. D. VILLWOCK
+                        ;               Microsystems inc. Pasadena Ca.
+                        ;
+                        ;        DISTRIBUTED BY    FORTH POWER
+                        ;               P.O. BOX 2455 SAN RAFAEL CA
+                        ;               94902   415-471-1762
+                        ;               SUPPORT, SYSTEMS PROGRAMMING, 
+                        ;               APPLICATIONS PROGRAMMING
+                        ;
+                        ;  UNLESS OTHERWISE INDICATED, THIS DISTRIBUTION IS SUPPORTED
+                        ;  SOLELY BY THE FORTH INTEREST GROUP (LISTINGS) AND BY
+                        ;  FORTH POWER (MACHINE READABLE COPIES AND EXTENSIONS).
+                        ;
+                        ;   COPYRIGHT AND TRADEMARK NOTICES:
+                        ;   FORTH (C) 1974,1975,1976,1977,1978,1979 FORTH INC.
+                        ;   FIST (C) 1979 FORTH INTERNATIONAL STANDARDS TEAM
+                        ;   FIG, FORTH DIMENSIONS, FIT, (C) 1978, 1979 FORTH INTEREST GROUP
+                        ;   FORTH POWER (C) 1978, 1979 MARIN SERVICES, INC.
+                        ;   FORTH 77, FORTH 78, FORTH 79, STANDARD FORTH, FORTH INTERNATIONAL
+                        ;   STANDARD, (C) 1976, 1977, 1978, 1979, FIST
+                        ;   MULTI-FORTH (C) 1978, 1979 CREATIVE SOLUTIONS
+                        ;   CP/M (C) 1979 DIGITAL RESEARCH INC.
+                        ;   MOST ANYTHING WITH AN 11 IN IT (C) DIGITAL EQUIPMENT CORP
+                        ;   THERE MAY BE OTHERS ! !
+                        ;   MINIFORTH, MICROFORTH, POLYFORTH, FORTH  TM FORTH INC.
+                        ;   FIG-FORTH (C) 1978 1979 FORTH INTEREST GROUP
+                        ;   ALL RIGHTS RESERVED EXCEPT AS EXPRESSLY INDICATED !
+                        ;
+                        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                        ;
+                        ;               UPDATES, PATCHES, BUG REPORTS, EXTENSIONS
+                        ;               FOR THIS SOFTWARE IN  FORTH DIMENSIONS  
+                        ;               NEWSLETTER OF FORTH INTEREST GROUP (FIG)
+                        ;               6 issues $5.00 includes fig membership
+                        ;
+                        ;          DOCUMENTATION FROM FIG or FORTH POWER
+                        ;        
+                        ;               FORTH PRIMER (240pp) Richard Stevens
+                        ;               KITT PEAK NATIONAL OBSERVATORY    $20.00
+                        ;    
+                        ;               FORTH IMPLEMENTATION TEAM LANGUAGE MODEL, EDITOR SOURCE,
+                        ;               LANGUAGE GLOSSARY, AND IMPLEMENTATION GUIDE  $10.00
+                        ;
+                        ;               FORTH FOR MICROCOMPUTERS by JOHN S JAMES
+                        ;               reprint from DDJ #25          $2.00
+                        ;
+                        ;               FORTH POCKET PROGRAMMERS CARD  FREE W/ S.A.S.E.
+                        ;
+                        ;               SOURCE CODE FOR TI990, 6502, 6800, PDP11, PACE,
+                        ;               8080 (included here)    $10.00/ LISTING
+                        ;
+                        ;          DOCUMENTATION FROM FIG
+                        ;
+                        ;               USING FORTH by ELIZABETH RATHER (200pp)
+                        ;               FORTH INC. 1979               $20.00
+                        ;
+                        ;          DOCUMENTATION FROM FORTH POWER
+                        ;               
+                        ;
+                        ;               CP/M MULTI-FORTH USERS MANUAL  $20.00
+                        ;               FORTH 79 INTERNATIONAL STANDARD 
+                        ;
+                        ;               CP/M 8080 FORTH BY FIG 8" DISKETT IBM STD.
+                        ;               WITH EDITOR AND ASSEMBLER, COPY AND PRINT,
+                        ;               AND USERS GUIDE                $65.00
+                        ;
+                        ;               also on 5" CP/M, 5 & 8 Northstar DOS
+                        ;
+                        ;               CP/M Multi-Forth, Full 79 International
+                        ;               Standard with extensions, Strings, Prom burner,
+                        ;               Real time clock, VIDEO EDITOR, UTILITIES
+                        ;               A PROFESSIONAL LEVEL PRODUCT    $150.00
+                        ;               includes manual
+                        ;
+                        ;               PDP 11 FORTH by JOHN S. JAMES
+                        ;               8" RX01 diskett or 9 track 800 bpi DOS tape
+                        ;               runs under OS or stand alone
+                        ;               WITH USERS GUIDE                $150.00
+                        ;
+                        ;               FIG TRS 80 FORTH cassette or diskette
+                        ;               WRITE FOR PRICES
+                        ;
+                        ;               APPLE FORTH BY CapN' SOFTWARE   $40.00
+                        ;               EASYWRITER (word processor for APPLE
+                        ;               by CapN' SOFTWARE)        $100.00
+                        ;
+                        ;               APPLE FORTH BY UNIVERSITY OF UTRECHT,
+                        ;               includes floating pt and many extensions
+                        ;               A PROFESSIONAL LEVEL PRODUCT  $100.00
+                        ;
+                        ;               FORTH FOR MICROPROSSOR DEVELOPMENT SYSTEMS,
+                        ;               FORTH FOR D.G., VAX 11, INTERDATA, Series 1,
+                        ;               C.A., HONEYWELL LEVEL 6, and others,   Write for prices
+                        ;
+                        ;          DOCUMENTATION FROM CALTECH
+                        ;                CALTECH FORTH MANUAL $6.00
+                        ;               CAL TECH BOOKSTORE PASADENA CA
+                        ;               by MARTIN S. EWING 100pp postpaid
+                        ;
+                        ;  CALL FOR PAPERS, ARTICLES, SPEAKERS: FOR FORTH DIMENSIONS
+                        ;   AND TRADE PUBLICATIONS SEND TO FIG.  FOR SPEAKERS, WORKSHOPS,
+                        ;   SHOWS AND CONVENTIONS CONTACT FIG.  FIG SOLICITES FORTH SOFTWARE
+                        ;   FOR INCLUSION IN THIS EFFORT.
+                        ;               FORTH INTERNATIONAL STANDARDS TEAM (FIT)
+                        ;              FORTH 79 INTERNATIONAL STANDARD, REQUIRED AND
+                        ;              RESERVED WORD GLOSSARY, AND STANDARDS ACTIVITY
+                        ;              DISTRIBUTION.  $30.00 TO FIT c/o FIG or to
+                        ;
+                        ;              CAROLYN ROSENBERG, FIT SECRETARY
+                        ;              c/o FORTH INC. MANHATTAN BEACH CA.
+                        ;
+                        ;
+                        ;-----------------------------------------------------
+                        ;	LABELS USED WHICH DIFFER FROM FIG-FORTH PUBLISHED
+                        ;	8080 LISTING 1.0:
+                        ;
+                        ;	REL 1.1		REL 1.0
+                        ;	-------		-------
+                        ;	ANDD		AND
+                        ;	CSPP		CSP
+                        ;	ELSEE		ELSE
+                        ;	ENDD		END
+                        ;	ENDIFF		ENDIF
+                        ;	ERASEE		ERASE
+                        ;	IDO		I
+                        ;	IFF		IF
+                        ;	INN		IN
+                        ;	MODD		MOD
+                        ;	ORR		OR
+                        ;	OUTT		OUT
+                        ;	RR		R
+                        ;	RPP		RP
+                        ;	SUBB		SUB
+                        ;	XORR		XOR
+                        ;
+                        ;	SEE ALSO:
+                        ;		RELEASE & VERSION NUMBERS
+                        ;		ASCII CHARACTER EQUATES
+                        ;		MEMORY ALLOCATION
+                        ;		DISK INTERFACE
+                        ;		CONSOLE & PRINTER INTERFACE
+                        ;
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;
+                        ;----------------------------------------------------------
+                        ;
+                        ;	RELEASE & VERSION NUMBERS
+                        ;
+   0001                 FIGREL	EQU	1	; FIG RELEASE #
+   0001                 FIGREV	EQU	1	; FIG REVISION #
+   0000                 USRVER	EQU	0	; USER VERSION #
+                        ;
+                        ;	ASCII CHARACTERS USED
+                        ;
+   0020                 ABL	EQU	20H	; SPACE
+   000d                 ACR	EQU	0DH	; CARRIAGE RETURN
+   002e                 ADOT	EQU	02EH	; PERIOD
+   0007                 BELL	EQU	07H	; (^G)
+   007f                 BSIN	EQU	7FH	; INPUT BACKSPACE CHR = RUBOUT
+   0008                 BSOUT	EQU	08H	; OUTPUT BACKSPACE (^H)
+   0010                 DLE	EQU	10H	; (^P)
+   000a                 LF	EQU	0AH	; LINE FEED
+   000c                 FF	EQU	0CH	; FORM FEED (^L)
+                        ;
+                        ;	MEMORY ALLOCATION
+                        ;
+   4000                 EM	EQU	4000H	; TOP OF MEMORY + 1 = LIMIT
+   0001                 NSCR	EQU	1	; NUMBER OF 1024 BYTE SCREENS
+   0080                 KBBUF	EQU	128	; DATA BYTES PER DISK BUFFER
+   0040                 US	EQU	40H	; USER VARIABLES SPACE
+   00a0                 RTS	EQU	0A0H	; RETURN STACK & TERM BUFF SPACE
+                        ;
+   0084                 CO	EQU	KBBUF+4	; DISK BUFFER + 2 HEADER + 2 TAIL
+   0008                 NBUF	EQU	NSCR*400H/KBBUF	; NUMBER OF BUFFERS
+   3be0                 BUF1	EQU	EM-CO*NBUF	; ADDR FIRST DISK BUFFER
+   3ba0                 INITR0	EQU	BUF1-US		; (R0)
+   3b00                 INITS0	EQU	INITR0-RTS	; (S0)
+                        ;
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;
+                        ;-------------------------------------------------------
+                        ;
+   0100                 	ORG	100H
+   0100   00            ORIG	NOP
+   0101   c3 8f 10      	JMP	CLD	; VECTOR TO COLD START
+   0104   00            	NOP
+   0105   c3 7a 10      	JMP	WRM	; VECTOR TO WARM START
+   0108   01            	DB	FIGREL	; FIG RELEASE #
+   0109   01            	DB	FIGREV	; FIG REVISION #
+   010a   00            	DB	USRVER	; USER VERSION #
+   010b   0e            	DB	0EH	; IMPLEMENTATION ATTRIBUTES
+   010c   7d 1a         	DW	TASK-7  ; TOPMOST WORD IN FORTH VOCABULARY
+   010e   7f 00         	DW	BSIN	; BKSPACE CHARACTER
+   0110   a0 3b         	DW	INITR0	; INIT (UP)
+                        ;<<<<<< FOLLOWING USED BY COLD;
+                        ;	MUST BE IN SAME ORDER AS USER VARIABLES
+   0112   00 3b         	DW	INITS0	; INIT (S0)
+   0114   a0 3b         	DW	INITR0	; INIT (R0)
+   0116   00 3b         	DW	INITS0	; INIT (TIB)
+   0118   20 00         	DW	20H		; INIT (WIDTH)
+   011a   00 00         	DW	0		; INIT (WARNING)
+   011c   88 1a         	DW	INITDP		; INIT (FENCE)
+   011e   88 1a         	DW	INITDP		; INIT (DP)
+   0120   f8 0f         	DW	FORTH+6		; INIT (VOC-LINK)
+                        ;<<<<<< END DATA USED BY COLD
+   0122   05 00 20 b3   	DW	5H,0B320H	; CPU NAME	( HW,LW )
+                        ;				  ( 32 BIT, BASE 36 INTEGER )
+                        ;
+                        ;
+                        ;			+---------------+
+                        ;	B +ORIGIN	| . . .W:I.E.B.A|	IMPLEMENTATION
+                        ;			+---------------+	ATTRIBUTES
+                        ;			       ^ ^ ^ ^ ^
+                        ;			       | | | | +-- PROCESSOR ADDR =
+                        ;			       | | | |     { 0 BYTE | 1 WORD }
+                        ;			       | | | +---- HIGH BYTE AT
+                        ;			       | | |       { 0 LOW ADDR |
+                        ;			       | | |	     1 HIGH ADDR }
+                        ;			       | | +------ ADDR MUST BE EVEN
+                        ;			       | |	   { 0 YES | 1 NO }
+                        ;			       | +-------- INTERPRETER IS
+                        ;			       |	   { 0 PRE | 1 POST }
+                        ;			       |	   INCREMENTING
+                        ;			       +---------- { 0 ABOVE SUFFICIENT
+                        ;					     | 1 OTHER DIFFER-
+                        ;					     ENCES EXIST }
+                        ;
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;
+                        ;------------------------------------------------------
+                        ;
+                        ;	FORTH REGISTERS
+                        ;
+                        ;	FORTH	8080	FORTH PRESERVATION RULES
+                        ;	-----	----	------------------------------------------------------------------------HH+	;	IP	BC	SHOULD BE PRESERVED ACROSS
+                        ;			  FORTH WORDS
+                        ;	W	DE	SOMETIMES OUTPUT FROM NEXT
+                        ;			MAY BE ALTERED BEFORE JMP'ING TO NEXT
+                        ;			INPUT ONLY WHEN 'DPUSH' CALLED
+                        ;	SP	SP	SHOULD BE USED ONLY AS DATA STACK
+                        ;			  ACROSS FORTH WORDS
+                        ;			MAY BE USED WITHIN FORTH WORDS
+                        ;			  IF RESTORED BEFORE 'NEXT'
+                        ;		HL	NEVER OUTPUT FROM NEXT
+                        ;			INPUT ONLY WHEN 'HPUSH' CALLED
+                        ;
+   0126   a0 3b         UP	DW	INITR0	; USER AREA POINTER
+   0128   a0 3b         RPP	DW	INITR0	; RETURN STACK POINTER
+                        ;
+                        ;------------------------------------------------------
+                        ;
+                        ;	COMMENT CONVENTIONS:
+                        ;
+                        ;	=	MEANS	"IS EQUAL TO"
+                        ;	<-	MEANS	ASSIGNMENT
+                        ;
+                        ;	NAME	=	ADDRESS OF NAME
+                        ;	(NAME)	=	CONTENTS AT NAME
+                        ;	((NAME))=	INDIRECT CONTENTS
+                        ;
+                        ;	CFA	=	ADDRESS OF CODE FIELD
+                        ;	LFA	=	ADDRESS OF LINK FIELD
+                        ;	NFA	=	ADDR OF START OF NAME FIELD
+                        ;	PFA	=	ADDR OF START OF PARAMETER FIELD
+                        ;
+                        ;	S1	=	ADDR OF 1ST WORD OF PARAMETER STACK
+                        ;	S2	=	ADDR OF 2ND WORD OF PARAMETER STACK
+                        ;	R1	=	ADDR OF 1ST WORD OF RETURN STACK
+                        ;	R2	=	ADDR OF 2ND WORD OF RETURN STACK
+                        ;	( ABOVE STACK POSITIONS VALID BEFORE & AFTER EXECUTION
+                        ;	OF ANY WORD, NOT DURING. )
+                        ;
+                        ;	LSB	=	LEAST SIGNIFICANT BIT
+                        ;	MSB	=	MOST SIGNIFICANT BIT
+                        ;	LB	=	LOW BYTE
+                        ;	HB	=	HIGH BYTE
+                        ;	LW	=	LOW WORD
+                        ;	HW	=	HIGH WORD
+                        ;	( MAY BE USED AS SUFFIX TO ABOVE NAMES )
+                        ;
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;
+                        ;---------------------------------------------------
+                        ;	DEBUG SUPPORT
+                        ;
+                        ;	TO USE:
+                        ;	(1)	SET 'BIP' TO IP VALUE TO HALT, CANNOT BE CFA
+                        ;	(2)	SET MONITOR'S BREAKPOINT PC TO 'BREAK'
+                        ;			OR PATCH 'HLT' INSTR. THERE
+                        ;	(3)	PATCH A 'JMP TNEXT' AT 'NEXT'
+                        ;	WHEN (IP) = (BIP) CPU WILL HALT
+                        ;
+   012a   00 00         BIP	DW	0	; BREAKPOINT ON IP VALUE
+                        ;
+   012c   21 2a 01      TNEXT	LXI	H,BIP
+   012f   7e            	MOV	A,M	; LB
+   0130   b9            	CMP	C
+   0131   c2 3d 01      	JNZ	TNEXT1
+   0134   23            	INX	H
+   0135   7e            	MOV	A,M	; HB
+   0136   b8            	CMP	B
+   0137   c2 3d 01      	JNZ	TNEXT1
+   013a   00            BREAK	NOP		; PLACE BREAKPOINT HERE
+   013b   00            	NOP
+   013c   00            	NOP
+   013d   0a            TNEXT1	LDAX	B
+   013e   03            	INX	B
+   013f   6f            	MOV	L,A
+   0140   c3 48 01      	JMP	NEXT+3
+                        ;
+                        ;--------------------------------------------------
+                        ;
+                        ;	NEXT, THE FORTH ADDRESS INTERPRETER
+                        ;	  ( POST INCREMENTING VERSION )
+                        ;
+   0143   d5            DPUSH	PUSH	D
+   0144   e5            HPUSH	PUSH	H
+   0145   0a            NEXT	LDAX	B	;(W) <- ((IP))
+   0146   03            	INX	B	;(IP) <- (IP)+2
+   0147   6f            	MOV	L,A
+   0148   0a            	LDAX	B
+   0149   03            	INX	B
+   014a   67            	MOV	H,A	; (HL) <- CFA
+   014b   5e            NEXT1:	MOV	E,M	;(PC) <- ((W))
+   014c   23            	INX	H
+   014d   56            	MOV	D,M
+   014e   eb            	XCHG
+   014f   e9            	PCHL		; NOTE: (DE) = CFA+1
+                        ;
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;
+                        ;		FORTH DICTIONARY
+                        ;
+                        ;
+                        ;	DICTIONARY FORMAT:
+                        ;
+                        ;				BYTE
+                        ;	ADDRESS	NAME		CONTENTS
+                        ;	------- ----		--------
+                        ;					  ( MSB=1
+                        ;					  ( P=PRECEDENCE BIT
+                        ;					  ( S=SMUDGE BIT
+                        ;	NFA	NAME FIELD	1PS<LEN>  < NAME LENGTH
+                        ;				0<1CHAR>  MSB=0, NAME'S 1ST CHAR
+                        ;				0<2CHAR>
+                        ;				  ...
+                        ;				1<LCHAR>  MSB=1, NAME'S LAST CHR
+                        ;	LFA	LINK FIELD	<LINKLB>  = PREVIOUS WORD'S NFA
+                        ;				<LINKHB>
+                        ;LABEL:	CFA	CODE FIELD	<CODELB>  = ADDR CPU CODE
+                        ;				<CODEHB>
+                        ;	PFA	PARAMETER	<1PARAM>  1ST PARAMETER BYTE
+                        ;		FIELD		<2PARAM>
+                        ;				  ...
+                        ;
+                        ;
+   0150   83            DP0:	DB	83H	; LIT
+   0151   4c 49         	DB	'LI'
+   0153   d4            	DB	'T'+80H
+   0154   00 00         	DW	0	; (LFA)=0 MARKS END OF DICTIONARY
+   0156   58 01         LIT	DW	$+2	;(S1) <- ((IP))
+   0158   0a            	LDAX	B	; (HL) <- ((IP)) = LITERAL
+   0159   03            	INX	B	; (IP) <- (IP) + 2
+   015a   6f            	MOV	L,A	; LB
+   015b   0a            	LDAX	B	; HB
+   015c   03            	INX	B
+   015d   67            	MOV	H,A
+   015e   c3 44 01      	JMP	HPUSH	; (S1) <- (HL)
+                         ;
+   0161   87            	DB	87H	; EXECUTE
+   0162   45 58 45 43   	DB	'EXECUT'
+   0166   55 54         
+   0168   c5            	DB	'E'+80H
+   0169   50 01         	DW	LIT-6
+   016b   6d 01         EXEC	DW	$+2
+   016d   e1            	POP	H	; (HL) <- (S1) = CFA
+   016e   c3 4b 01      	JMP	NEXT1
+                        ;
+   0171   86            	DB	86H	; BRANCH
+   0172   42 52 41 4e   	DB	'BRANC'
+   0176   43            
+   0177   c8            	DB	'H'+80H
+   0178   61 01         	DW	EXEC-0AH
+   017a   7c 01         BRAN	DW	$+2	;(IP) <- (IP) + ((IP))
+   017c   60            BRAN1	MOV	H,B	; (HL) <- (IP)
+   017d   69            	MOV	L,C
+   017e   5e            	MOV	E,M	; (DE) <- ((IP)) = BRANCH OFFSET
+   017f   23            	INX	H
+   0180   56            	MOV	D,M
+   0181   2b            	DCX	H
+   0182   19            	DAD	D	; (HL) <- (HL) + ((IP))
+   0183   4d            	MOV	C,L	; (IP) <- (HL)
+   0184   44            	MOV	B,H
+   0185   c3 45 01      	JMP	NEXT
+                        ;
+   0188   87            	DB	87H	; 0BRANCH
+   0189   30 42 52 41   	DB	'0BRANC'
+   018d   4e 43         
+   018f   c8            	DB	'H'+80H
+   0190   71 01         	DW	BRAN-9
+   0192   94 01         ZBRAN	DW	$+2
+   0194   e1            	POP	H
+   0195   7d            	MOV	A,L
+   0196   b4            	ORA	H
+   0197   ca 7c 01      	JZ	BRAN1	; IF (S1)=0 THEN BRANCH
+   019a   03            	INX	B	; ELSE SKIP BRANCH OFFSET
+   019b   03            	INX	B
+   019c   c3 45 01      	JMP	NEXT
+                        ;
+   019f   86            	DB	86H	; (LOOP)
+   01a0   28 4c 4f 4f   	DB	'(LOOP'
+   01a4   50            
+   01a5   a9            	DB	')'+80H
+   01a6   88 01         	DW	ZBRAN-0AH
+   01a8   aa 01         XLOOP	DW	$+2
+   01aa   11 01 00      	LXI	D,1	; (DE) <- INCREMENT
+   01ad   2a 28 01      XLOO1	LHLD	RPP	; ((HL)) = INDEX
+   01b0   7e            	MOV	A,M	; INDEX <- INDEX + INCR
+   01b1   83            	ADD	E
+   01b2   77            	MOV	M,A
+   01b3   5f            	MOV	E,A
+   01b4   23            	INX	H
+   01b5   7e            	MOV	A,M
+   01b6   8a            	ADC	D
+   01b7   77            	MOV	M,A
+   01b8   23            	INX	H	; ((HL)) = LIMIT
+   01b9   14            	INR	D
+   01ba   15            	DCR	D
+   01bb   57            	MOV	D,A	; (DE) <- NEW INDEX
+   01bc   fa c7 01      	JM	XLOO2	; IF INCR > 0
+   01bf   7b            	MOV	A,E
+   01c0   96            	SUB	M	; THEN (A) <- INDEX - LIMIT
+   01c1   7a            	MOV	A,D
+   01c2   23            	INX	H
+   01c3   9e            	SBB	M
+   01c4   c3 cc 01      	JMP	XLOO3
+   01c7   7e            XLOO2	MOV	A,M	; ELSE (A) <- LIMIT - INDEX
+   01c8   93            	SUB	E
+   01c9   23            	INX	H
+   01ca   7e            	MOV	A,M
+   01cb   9a            	SBB	D
+                        ;			; IF (A) < 0
+   01cc   fa 7c 01      XLOO3	JM	BRAN1	; THEN LOOP AGAIN
+   01cf   23            	INX	H	; ELSE DONE
+   01d0   22 28 01      	SHLD	RPP	; DISCARD R1 & R2
+   01d3   03            	INX	B	; SKIP BRANCH OFFSET
+   01d4   03            	INX	B
+   01d5   c3 45 01      	JMP	NEXT
+                        ;
+   01d8   87            	DB	87H	; (+LOOP)
+   01d9   28 2b 4c 4f   	DB	'(+LOOP'
+   01dd   4f 50         
+   01df   a9            	DB	')'+80H
+   01e0   9f 01         	DW	XLOOP-9
+   01e2   e4 01         XPLOO	DW	$+2
+   01e4   d1            	POP	D	; (DE) <- INCR
+   01e5   c3 ad 01      	JMP	XLOO1
+                        ;
+   01e8   84            	DB	84H	; (DO)
+   01e9   28 44 4f      	DB	'(DO'
+   01ec   a9            	DB	')'+80H
+   01ed   d8 01         	DW	XPLOO-0AH
+   01ef   f1 01         XDO	DW	$+2
+   01f1   2a 28 01      	LHLD	RPP	; (RP) <- (RP) - 4
+   01f4   2b            	DCX	H
+   01f5   2b            	DCX	H
+   01f6   2b            	DCX	H
+   01f7   2b            	DCX	H
+   01f8   22 28 01      	SHLD	RPP
+   01fb   d1            	POP	D	; (R1) <- (S1) = INIT INDEX
+   01fc   73            	MOV	M,E
+   01fd   23            	INX	H
+   01fe   72            	MOV	M,D
+   01ff   d1            	POP	D	; (R2) <- (S2) = LIMIT
+   0200   23            	INX	H
+   0201   73            	MOV	M,E
+   0202   23            	INX	H
+   0203   72            	MOV	M,D
+   0204   c3 45 01      	JMP	NEXT
+                        ;
+   0207   81            	DB	81H	; I
+   0208   c9            	DB	'I'+80H
+   0209   e8 01         	DW	XDO-7
+   020b   0d 02         IDO	DW	$+2	;(S1) <- (R1) , (R1) UNCHANGED
+   020d   2a 28 01      	LHLD	RPP
+   0210   5e            	MOV	E,M	; (DE) <- (R1)
+   0211   23            	INX	H
+   0212   56            	MOV	D,M
+   0213   d5            	PUSH	D	; (S1) <- (DE)
+   0214   c3 45 01      	JMP	NEXT
+                        ;
+   0217   85            	DB	85H	; DIGIT
+   0218   44 49 47 49   	DB	'DIGI'
+   021c   d4            	DB	'T'+80H
+   021d   07 02         	DW	IDO-4
+   021f   21 02         DIGIT	DW	$+2
+   0221   e1            	POP	H	; (L) <- (S1)LB = ASCII CHR TO BE
+                        ;			 CONVERTED
+   0222   d1            	POP	D	; (DE) <- (S2) = BASE VALUE
+   0223   7b            	MOV	A,E
+   0224   d6 30         	SUI	30H	; IF CHR > "0"
+   0226   fa 40 02      	JM	DIGI2
+   0229   fe 0a         	CPI	0AH	; AND IF CHR > "9"
+   022b   fa 35 02      	JM	DIGI1
+   022e   d6 07         	SUI	7
+   0230   fe 0a         	CPI	0AH	; AND IF CHR >= "A"
+   0232   fa 40 02      	JM	DIGI2
+                        ;			; THEN VALID NUMERIC OR ALPHA CHR
+   0235   bd            DIGI1	CMP	L	; IF < BASE VALUE
+   0236   f2 40 02      	JP	DIGI2
+                        ;			; THEN VALID DIGIT CHR
+   0239   5f            	MOV	E,A	; (S2) <- (DE) = CONVERTED DIGIT
+   023a   21 01 00      	LXI	H,1	; (S1) <- TRUE
+   023d   c3 43 01      	JMP	DPUSH
+                        ;			; ELSE INVALID DIGIT CHR
+   0240   6c            DIGI2	MOV	L,H	; (HL) <- FALSE
+   0241   c3 44 01      	JMP	HPUSH	; (S1) <- FALSE
+                        ;
+   0244   86            	DB	86H	; (FIND)  (2-1)FAILURE
+   0245   28 46 49 4e   	DB	'(FIND'	; (2-3)SUCCESS
+   0249   44            
+   024a   a9            	DB	')'+80H
+   024b   17 02         	DW	DIGIT-8
+   024d   4f 02         PFIND	DW	$+2
+   024f   d1            	POP	D	; (DE) <- NFA
+   0250   e1            PFIN1	POP	H	; (HL) <- STRING ADDR
+   0251   e5            	PUSH	H	; SAVE STRING ADDR FOR NEXT ITERATION
+   0252   1a            	LDAX	D
+   0253   ae            	XRA	M	; CHECK LENGTHS & SMUDGE BIT
+   0254   e6 3f         	ANI	3FH
+   0256   c2 7b 02      	JNZ	PFIN4	; LENGTHS DIFFERENT
+                        ;			; LENGTHS MATCH, CHECK EACH CHR
+   0259   23            PFIN2	INX	H	; (HL) <- ADDR NEXT CHR IN STRING
+   025a   13            	INX	D	; (DE) <- ADDR NEXT CHR IN NF
+   025b   1a            	LDAX	D
+   025c   ae            	XRA	M	; IGNORE MSB
+   025d   87            	ADD	A
+   025e   c2 78 02      	JNZ	PFIN3	; NO MATCH
+   0261   d2 59 02      	JNC	PFIN2	; MATCH SO FAR, LOOP AGAIN
+   0264   21 05 00      	LXI	H,5	; STRING MATCHES
+   0267   19            	DAD	D	; ((SP)) <- PFA
+   0268   e3            	XTHL
+                        ;			; BACK UP TO LENGTH BYTE OF NF = NFA
+   0269   1b            PFIN6	DCX	D
+   026a   1a            	LDAX	D
+   026b   b7            	ORA	A
+   026c   f2 69 02      	JP	PFIN6	; IF MSB = 1 THEN (DE) = NFA
+   026f   5f            	MOV	E,A	; (DE) <- LENGTH BYTE
+   0270   16 00         	MVI	D,0
+   0272   21 01 00      	LXI	H,1	; (HL) <- TRUE
+   0275   c3 43 01      	JMP	DPUSH  ; RETURN, NF FOUND
+                        ;	ABOVE NF NOT A MATCH, TRY ANOTHER
+   0278   da 81 02      PFIN3	JC	PFIN5	; IF NOT END OF NF
+   027b   13            PFIN4	INX	D	; THEN FIND END OF NF
+   027c   1a            	LDAX	D
+   027d   b7            	ORA	A
+   027e   f2 7b 02      	JP	PFIN4
+   0281   13            PFIN5	INX	D	; (DE) <- LFA
+   0282   eb            	XCHG
+   0283   5e            	MOV	E,M	; (DE) <- (LFA)
+   0284   23            	INX	H
+   0285   56            	MOV	D,M
+   0286   7a            	MOV	A,D
+   0287   b3            	ORA	E	; IF (LFA) <> 0
+   0288   c2 50 02      	JNZ	PFIN1	; THEN TRY PREVIOUS DICT. DEF.
+                        ;			; ELSE END OF DICTIONARY
+   028b   e1            	POP	H	; DISCARD STRING ADDR
+   028c   21 00 00      	LXI	H,0	; (HL) <- FALSE
+   028f   c3 44 01      	JMP	HPUSH  	; RETURN, NO MATCH FOUND
+                        ;
+   0292   87            	DB	87H	; ENCLOSE
+   0293   45 4e 43 4c   	DB	'ENCLOS'
+   0297   4f 53         
+   0299   c5            	DB	'E'+80H
+   029a   44 02         	DW	PFIND-9
+   029c   9e 02         ENCL	DW	$+2
+   029e   d1            	POP	D	; (DE) <- (S1) = DELIMITER CHAR
+   029f   e1            	POP	H	; (HL) <- (S2) = ADDR TEXT TO SCAN
+   02a0   e5            	PUSH	H	; (S4) <- ADDR
+   02a1   7b            	MOV	A,E
+   02a2   57            	MOV	D,A	; (D) <- DELIM CHR
+   02a3   1e ff         	MVI	E,-1	; INITIALIZE CHR OFFSET COUNTER
+   02a5   2b            	DCX	H	; (HL) <- ADDR-1
+                        ;			; SKIP OVER LEADING DELIMITER CHRS
+   02a6   23            ENCL1	INX	H
+   02a7   1c            	INR	E
+   02a8   be            	CMP	M	; IF TEXT CHR = DELIM CHR
+   02a9   ca a6 02      	JZ	ENCL1	; THEN LOOP AGAIN
+                        ;			; ELSE NON-DELIM CHR FOUND
+   02ac   16 00         	MVI	D,0	; (S3) <- (E) = OFFSET TO 1ST NON-DELIM
+   02ae   d5            	PUSH	D
+   02af   57            	MOV	D,A	; (D) <- DELIM CHR
+   02b0   7e            	MOV	A,M	; IF 1ST NON-DELIM = NULL
+   02b1   a7            	ANA	A
+   02b2   c2 be 02      	JNZ	ENCL2
+   02b5   16 00         	MVI	D,0	; THEN (S2) <- OFFSET TO BYTE
+   02b7   1c            	INR	E	;   FOLLOWING NULL
+   02b8   d5            	PUSH	D
+   02b9   1d            	DCR	E	; (S1) <- OFFSET TO NULL
+   02ba   d5            	PUSH	D
+   02bb   c3 45 01      	JMP	NEXT
+                        ;			; ELSE TEXT CONTAINS NON-DELIM &
+                        ;			  NON-NULL CHR
+   02be   7a            ENCL2	MOV	A,D	; (A) <- DELIM CHR
+   02bf   23            	INX	H	; (HL) <- ADDR NEXT CHR
+   02c0   1c            	INR	E	; (E) <- OFFSET TO NEXT CHR
+   02c1   be            	CMP	M	; IF NEXT CHR <> DELIM CHR
+   02c2   ca d1 02      	JZ	ENCL4
+   02c5   7e            	MOV	A,M	; AND IF NEXT CHR <> NULL
+   02c6   a7            	ANA	A
+   02c7   c2 be 02      	JNZ	ENCL2	; THEN CONTINUE SCAN
+                        ;			; ELSE CHR = NULL
+   02ca   16 00         ENCL3	MVI	D,0	; (S2) <- OFFSET TO NULL
+   02cc   d5            	PUSH	D
+   02cd   d5            	PUSH	D	; (S1) <- OFFSET TO NULL
+   02ce   c3 45 01      	JMP	NEXT
+                        ;			; ELSE CHR = DELIM CHR
+   02d1   16 00         ENCL4	MVI	D,0	; (S2) <- OFFSET TO BYTE
+                        ;			  FOLLOWING TEXT
+   02d3   d5            	PUSH	D
+   02d4   1c            	INR	E	; (S1) <- OFFSET TO 2 BYTES AFTER
+                        ;			    END OF WORD
+   02d5   d5            	PUSH	D
+   02d6   c3 45 01      	JMP	NEXT
+                        ;
+   02d9   84            	DB	84H	; EMIT
+   02da   45 4d 49      	DB	'EMI'
+   02dd   d4            	DB	'T'+80H
+   02de   92 02         	DW	ENCL-0AH
+   02e0   11 06         EMIT	DW	DOCOL
+   02e2   9e 16         	DW	PEMIT
+   02e4   97 06 6e 07   	DW	ONE,OUTT
+   02e8   72 05 47 04   	DW	PSTOR,SEMIS
+                        ;
+   02ec   83            	DB	83H	; KEY
+   02ed   4b 45         	DB	'KE'
+   02ef   d9            	DB	'Y'+80H
+   02f0   d9 02         	DW	EMIT-7
+   02f2   f4 02         KEY	DW	$+2
+   02f4   c3 86 16      	JMP	PKEY
+                        ;
+   02f7   89            	DB	89H	; ?TERMINAL
+   02f8   3f 54 45 52   	DB	'?TERMINA'
+   02fc   4d 49 4e 41   
+   0300   cc            	DB	'L'+80H
+   0301   ec 02         	DW	KEY-6
+   0303   05 03         QTERM	DW	$+2
+   0305   21 00 00      	LXI	H,0
+   0308   c3 78 16      	JMP	PQTER
+                        ;
+   030b   82            	DB	82H	; CR
+   030c   43            	DB	'C'
+   030d   d2            	DB	'R'+80H
+   030e   f7 02         	DW	QTERM-0CH
+   0310   12 03         CR	DW	$+2
+   0312   c3 aa 16      	JMP	PCR
+                        ;
+   0315   85            	DB	85H	; CMOVE
+   0316   43 4d 4f 56   	DB	'CMOV'
+   031a   c5            	DB	'E'+80H
+   031b   0b 03         	DW	CR-5
+   031d   1f 03         CMOVE	DW	$+2
+   031f   69            	MOV	L,C	; (HL) <- (IP)
+   0320   60            	MOV	H,B
+   0321   c1            	POP	B	; (BC) <- (S1) = #CHRS
+   0322   d1            	POP	D	; (DE) <- (S2) = DEST ADDR
+   0323   e3            	XTHL		; (HL) <- (S3) = SOURCE ADDR
+                        ;			; (S1) <- (IP)
+   0324   c3 2c 03      	JMP	CMOV2	; RETURN IF #CHRS = 0
+   0327   7e            CMOV1	MOV	A,M	; ((DE)) <- ((HL))
+   0328   23            	INX	H	; INC SOURCE ADDR
+   0329   12            	STAX	D
+   032a   13            	INX	D	; INC DEST ADDR
+   032b   0b            	DCX	B	; DEC #CHRS
+   032c   78            CMOV2	MOV	A,B
+   032d   b1            	ORA	C
+   032e   c2 27 03      	JNZ	CMOV1	; REPEAT IF #CHRS <> 0
+   0331   c1            	POP	B	; RESTORE (IP) FROM (S1)
+   0332   c3 45 01      	JMP	NEXT
+                        ;
+   0335   82            	DB	82H	; U*	16X16 UNSIGNED MULTIPLY
+   0336   55            	DB	'U'	; AVG EXECUUION TIME = 994 CYCLES
+   0337   aa            	DB	'*'+80H
+   0338   15 03         	DW	CMOVE-8
+   033a   3c 03         USTAR	DW	$+2
+   033c   d1            	POP	D	; (DE) <- MPLIER
+   033d   e1            	POP	H	; (HL) <- MPCAND
+   033e   c5            	PUSH	B	; SAVE IP
+   033f   44            	MOV	B,H
+   0340   7d            	MOV	A,L	; (BA) <- MPCAND
+   0341   cd 58 03      	CALL	MPYX	; (AHL)1 <- MPCAND.LB * MPLIER
+                        ;			       1ST PARTIAL PRODUCT
+   0344   e5            	PUSH	H	; SAVE (HL)1
+   0345   67            	MOV	H,A
+   0346   78            	MOV	A,B
+   0347   44            	MOV	B,H	; SAVE (A)1
+   0348   cd 58 03      	CALL	MPYX	; (AHL)2 <- MPCAND.HB * MPLIER
+                        ;			       2ND PARTIAL PRODUCT
+   034b   d1            	POP	D	; (DE) <- (HL)1
+   034c   4a            	MOV	C,D	; (BC) <- (AH)1
+                        ;	FORM SUM OF PARTIALS:
+                        ;			   (AHL) 1
+                        ;			+ (AHL)  2
+                        ;			--------
+                        ;			  (AHLE)
+   034d   09            	DAD	B	; (HL) <- (HL)2 + (AH)1
+   034e   ce 00         	ACI	0	; (AHLE) <- (BA) * (DE)
+   0350   55            	MOV	D,L
+   0351   6c            	MOV	L,H
+   0352   67            	MOV	H,A	; (HLDE) <- MPLIER * MPCAND
+   0353   c1            	POP	B	; RESTORE IP
+   0354   d5            	PUSH	D	; (S2) <- PRODUCT.LW
+   0355   c3 44 01      	JMP	HPUSH	; (S1) <- PRODUCT.HW
+                        ;
+                        ;	MULTIPLY PRIMITIVE
+                        ;		(AHL) <- (A) * (DE)
+                        ;	#BITS =	 24	  8	16
+   0358   21 00 00      MPYX	LXI	H,0	; (HL) <- 0 = PARTIAL PRODUCT.LW
+   035b   0e 08         	MVI	C,8	; LOOP COUNTER
+   035d   29            MPYX1	DAD	H	; LEFT SHIFT (AHL) 24 BITS
+   035e   17            	RAL
+   035f   d2 65 03      	JNC	MPYX2	; IF NEXT MPLIER BIT = 1
+   0362   19            	DAD	D	; THEN ADD MPCAND
+   0363   ce 00         	ACI	0
+   0365   0d            MPYX2	DCR	C	; IF NOT LAST MPLIER BIT
+   0366   c2 5d 03      	JNZ	MPYX1	; THEN LOOP AGAIN
+   0369   c9            	RET		; ELSE DONE
+                        ;
+   036a   82            	DB	82H	; U/
+   036b   55            	DB	'U'
+   036c   af            	DB	'/'+80H
+   036d   35 03         	DW	USTAR-5
+   036f   71 03         USLAS	DW	$+2
+   0371   21 04 00      	LXI	H,4
+   0374   39            	DAD	SP	; ((HL)) <- NUMERATOR.LW
+   0375   5e            	MOV	E,M	; (DE) <- NUMER.LW
+   0376   71            	MOV	M,C	; SAVE IP ON STACK
+   0377   23            	INX	H
+   0378   56            	MOV	D,M
+   0379   70            	MOV	M,B
+   037a   c1            	POP	B	; (BC) <- DENOMINATOR
+   037b   e1            	POP	H	; (HL) <- NUMER.HW
+   037c   7d            	MOV	A,L
+   037d   91            	SUB	C	; IF NUMER >= DENOM
+   037e   7c            	MOV	A,H
+   037f   98            	SBB	B
+   0380   da 8c 03      	JC	USLA1
+   0383   21 ff ff      	LXI	H,0FFFFH	; THEN OVERFLOW
+   0386   11 ff ff      	LXI	D,0FFFFH	; SET REM & QUOT TO MAX
+   0389   c3 b7 03      	JMP	USLA7
+   038c   3e 10         USLA1	MVI	A,16	; LOOP COUNTER
+   038e   29            USLA2	DAD	H	; LEFT SHIFT (HLDE) THRU CARRY
+   038f   17            	RAL
+   0390   eb            	XCHG
+   0391   29            	DAD	H
+   0392   d2 97 03      	JNC	USLA3
+   0395   13            	INX	D
+   0396   a7            	ANA	A
+   0397   eb            USLA3	XCHG		; SHIFT DONE
+   0398   1f            	RAR		; RESTORE 1ST CARRY
+   0399   f5            	PUSH	PSW	; SAVE COUNTER
+   039a   d2 a6 03      	JNC	USLA4	; IF CARRY = 1
+   039d   7d            	MOV	A,L	; THEN (HL) <- (HL) - (BC)
+   039e   91            	SUB	C
+   039f   6f            	MOV	L,A
+   03a0   7c            	MOV	A,H
+   03a1   98            	SBB	B
+   03a2   67            	MOV	H,A
+   03a3   c3 b1 03      	JMP	USLA5
+   03a6   7d            USLA4	MOV	A,L	; ELSE TRY (HL) <- (HL) - (BC)
+   03a7   91            	SUB	C
+   03a8   6f            	MOV	L,A
+   03a9   7c            	MOV	A,H
+   03aa   98            	SBB	B	; (HL) <- PARTIAL REMAINDER
+   03ab   67            	MOV	H,A
+   03ac   d2 b1 03      	JNC	USLA5
+   03af   09            	DAD	B	; UNDERFLOW, RESTORE
+   03b0   1b            	DCX	D
+   03b1   13            USLA5	INX	D	; INC QUOT
+   03b2   f1            USLA6	POP	PSW	; RESTORE COUNTER
+   03b3   3d            	DCR	A	; IF COUNTER > 0
+   03b4   c2 8e 03      	JNZ	USLA2	; THEN LOOP AGAIN
+   03b7   c1            USLA7	POP	B	; ELSE DONE, RESTORE IP
+   03b8   e5            	PUSH	H	; (S2) <- REMAINDER
+   03b9   d5            	PUSH	D	; (S1) <- QUOTIENT
+   03ba   c3 45 01      	JMP	NEXT
+                        ;
+   03bd   83            	DB	83H	; AND
+   03be   41 4e         	DB	'AN'
+   03c0   c4            	DB	'D'+80H
+   03c1   6a 03         	DW	USLAS-5
+   03c3   c5 03         ANDD	DW	$+2	; (S1) <- (S1) AND (S2)
+   03c5   d1            	POP	D
+   03c6   e1            	POP	H
+   03c7   7b            	MOV	A,E
+   03c8   a5            	ANA	L
+   03c9   6f            	MOV	L,A
+   03ca   7a            	MOV	A,D
+   03cb   a4            	ANA	H
+   03cc   67            	MOV	H,A
+   03cd   c3 44 01      	JMP	HPUSH
+                        ;
+   03d0   82            	DB	82H	; OR
+   03d1   4f            	DB	'O'
+   03d2   d6            	DB	'V'+80H
+   03d3   bd 03         	DW	ANDD-6
+   03d5   d7 03         ORR	DW	$+2	; (S1) <- (S1) OR (S2)
+   03d7   d1            	POP	D
+   03d8   e1            	POP	H
+   03d9   7b            	MOV	A,E
+   03da   b5            	ORA	L
+   03db   6f            	MOV	L,A
+   03dc   7a            	MOV	A,D
+   03dd   b4            	ORA	H
+   03de   67            	MOV	H,A
+   03df   c3 44 01      	JMP	HPUSH
+                        ;
+   03e2   83            	DB	83H	; XOR
+   03e3   58 4f         	DB	'XO'
+   03e5   d2            	DB	'R'+80H
+   03e6   d0 03         	DW	ORR-5
+   03e8   ea 03         XORR	DW	$+2	; (S1) <- (S1) XOR (S2)
+   03ea   d1            	POP	D
+   03eb   e1            	POP	H
+   03ec   7b            	MOV	A,E
+   03ed   ad            	XRA	L
+   03ee   6f            	MOV	L,A
+   03ef   7a            	MOV	A,D
+   03f0   ac            	XRA	H
+   03f1   67            	MOV	H,A
+   03f2   c3 44 01      	JMP	HPUSH
+                        ;
+   03f5   83            	DB	83H	; SP@
+   03f6   53 50         	DB	'SP'
+   03f8   c0            	DB	'@'+80H
+   03f9   e2 03         	DW	XORR-6
+   03fb   fd 03         SPAT	DW	$+2	;(S1) <- (SP)
+   03fd   21 00 00      	LXI	H,0
+   0400   39            	DAD	SP	; (HL) <- (SP)
+   0401   c3 44 01      	JMP	HPUSH	; (S1) <- (HL)
+                        ;
+   0404   83            	DB	83H	; STACK POINTER STORE
+   0405   53 50         	DB	'SP'
+   0407   a1            	DB	'!'+80H
+   0408   f5 03         	DW	SPAT-6
+   040a   0c 04         SPSTO	DW	$+2	;(SP) <- (S0) ( USER VARIABLE )
+   040c   2a 26 01      	LHLD	UP	; (HL) <- USER VAR BASE ADDR
+   040f   11 06 00      	LXI	D,6
+   0412   19            	DAD	D	; (HL) <- S0
+   0413   5e            	MOV	E,M	; (DE) <- (S0)
+   0414   23            	INX	H
+   0415   56            	MOV	D,M
+   0416   eb            	XCHG
+   0417   f9            	SPHL		; (SP) <- (S0)
+   0418   c3 45 01      	JMP	NEXT
+                        ;
+   041b   83            	DB	83H	; RP@
+   041c   52 50         	DB	'RP'
+   041e   c0            	DB	'@'+80H
+   041f   04 04         	DW	SPSTO-6
+   0421   23 04         RPAT	DW	$+2	;(S1) <- (RP)
+   0423   2a 28 01      	LHLD	RPP
+   0426   c3 44 01      	JMP	HPUSH
+                        ;
+   0429   83            	DB	83H	; RETURN STACK POINTER STORE
+   042a   52 50         	DB	'RP'
+   042c   a1            	DB	'!'+80H
+   042d   1b 04         	DW	RPAT-6
+   042f   31 04         RPSTO	DW	$+2	;(RP) <- (R0) ( USER VARIABLE )
+   0431   2a 26 01      	LHLD	UP	; (HL) <- USER VARIABLE BASE ADDR
+   0434   11 08 00      	LXI	D,8
+   0437   19            	DAD	D	; (HL) <- R0
+   0438   5e            	MOV	E,M	; (DE) <- (R0)
+   0439   23            	INX	H
+   043a   56            	MOV	D,M
+   043b   eb            	XCHG
+   043c   22 28 01      	SHLD	RPP	; (RP) <- (R0)
+   043f   c3 45 01      	JMP	NEXT
+                        ;
+   0442   82            	DB	82H	; ;S
+   0443   3b            	DB	';'
+   0444   d3            	DB	'S'+80H
+   0445   29 04         	DW	RPSTO-6
+   0447   49 04         SEMIS	DW	$+2	;(IP) <- (R1)
+   0449   2a 28 01      	LHLD	RPP
+   044c   4e            	MOV	C,M	; (BC) <- (R1)
+   044d   23            	INX	H
+   044e   46            	MOV	B,M
+   044f   23            	INX	H
+   0450   22 28 01      	SHLD	RPP	; (RP) <- (RP) + 2
+   0453   c3 45 01      	JMP	NEXT
+                        ;
+   0456   85            	DB	85H	; LEAVE
+   0457   4c 45 41 56   	DB	'LEAV'
+   045b   c5            	DB	'E'+80H
+   045c   42 04         	DW	SEMIS-5
+   045e   60 04         LEAVE	DW	$+2	;LIMIT <- INDEX
+   0460   2a 28 01      	LHLD	RPP
+   0463   5e            	MOV	E,M	; (DE) <- (R1) = INDEX
+   0464   23            	INX	H
+   0465   56            	MOV	D,M
+   0466   23            	INX	H
+   0467   73            	MOV	M,E	; (R2) <- (DE) = LIMIT
+   0468   23            	INX	H
+   0469   72            	MOV	M,D
+   046a   c3 45 01      	JMP	NEXT
+                        ;
+   046d   82            	DB	82H	; >R
+   046e   3e            	DB	'>'
+   046f   d2            	DB	'R'+80H
+   0470   56 04         	DW	LEAVE-8
+   0472   74 04         TOR	DW	$+2	;(R1) <- (S1)
+   0474   d1            	POP	D	; (DE) <- (S1)
+   0475   2a 28 01      	LHLD	RPP
+   0478   2b            	DCX	H	; (RP) <- (RP) - 2
+   0479   2b            	DCX	H
+   047a   22 28 01      	SHLD	RPP
+   047d   73            	MOV	M,E	; ((HL)) <- (DE)
+   047e   23            	INX	H
+   047f   72            	MOV	M,D
+   0480   c3 45 01      	JMP	NEXT
+                        ;
+   0483   82            	DB	82H	; R>
+   0484   52            	DB	'R'
+   0485   be            	DB	'>'+80H
+   0486   6d 04         	DW	TOR-5
+   0488   8a 04         FROMR	DW	$+2	;(S1) <- (R1)
+   048a   2a 28 01      	LHLD	RPP
+   048d   5e            	MOV	E,M	; (DE) <- (R1)
+   048e   23            	INX	H
+   048f   56            	MOV	D,M
+   0490   23            	INX	H
+   0491   22 28 01      	SHLD	RPP	; (RP) <- (RP) + 2
+   0494   d5            	PUSH	D	; (S1) <- (DE)
+   0495   c3 45 01      	JMP	NEXT
+                        ;
+   0498   81            	DB	81H	; R
+   0499   d2            	DB	'R'+80H
+   049a   83 04         	DW	FROMR-5
+   049c   0d 02         RR	DW	IDO+2
+                        ;
+   049e   82            	DB	82H	; 0=
+   049f   30            	DB	'0'
+   04a0   bd            	DB	'='+80H
+   04a1   98 04         	DW	RR-4
+   04a3   a5 04         ZEQU	DW	$+2
+   04a5   e1            	POP	H	; (HL) <- (S1)
+   04a6   7d            	MOV	A,L
+   04a7   b4            	ORA	H	; IF (HL) = 0
+   04a8   21 00 00      	LXI	H,0	; THEN (HL) <- FALSE
+   04ab   c2 af 04      	JNZ	ZEQU1
+   04ae   23            	INX	H	; ELSE (HL) <- TRUE
+   04af   c3 44 01      ZEQU1	JMP	HPUSH	; (S1) <- (HL)
+                        ;
+   04b2   82            	DB	82H	; 0<
+   04b3   30            	DB	'0'
+   04b4   bc            	DB	'<'+80H
+   04b5   9e 04         	DW	ZEQU-5
+   04b7   b9 04         ZLESS	DW	$+2
+   04b9   e1            	POP	H	; (HL) <- (S1)
+   04ba   29            	DAD	H	; IF (HL) >= 0
+   04bb   21 00 00      	LXI	H,0	; THEN (HL) <- FALSE
+   04be   d2 c2 04      	JNC	ZLES1
+   04c1   23            	INX	H	; ELSE (HL) <- TRUE
+   04c2   c3 44 01      ZLES1	JMP	HPUSH	; (S1) <- (HL)
+                        ;
+   04c5   81            	DB	81H	; +
+   04c6   ab            	DB	'+'+80H
+   04c7   b2 04         	DW	ZLESS-5
+   04c9   cb 04         PLUS	DW	$+2	;(S1) <- (S1) + (S2)
+   04cb   d1            	POP	D
+   04cc   e1            	POP	H
+   04cd   19            	DAD	D
+   04ce   c3 44 01      	JMP	HPUSH
+                        ;
+   04d1   82            	DB	82H	; D+	(4-2)
+   04d2   44            	DB	'D'	; XLW XHW  YLW YHW  ---  SLW SHW
+   04d3   ab            	DB	'+'+80H	; S4  S3   S2  S1        S2  S1
+   04d4   c5 04         	DW	PLUS-4
+   04d6   d8 04         DPLUS	DW	$+2
+   04d8   21 06 00      	LXI	H,6
+   04db   39            	DAD	SP	; ((HL)) = XLW
+   04dc   5e            	MOV	E,M	; (DE) = XLW
+   04dd   71            	MOV	M,C	; SAVE IP ON STACK
+   04de   23            	INX	H
+   04df   56            	MOV	D,M
+   04e0   70            	MOV	M,B
+   04e1   c1            	POP	B	; (BC) <- YHW
+   04e2   e1            	POP	H	; (HL) <- YLW
+   04e3   19            	DAD	D
+   04e4   eb            	XCHG		; (DE) <- YLW + XLW = SUM.LW
+   04e5   e1            	POP	H	; (HL) <- XHW
+   04e6   7d            	MOV	A,L
+   04e7   89            	ADC	C
+   04e8   6f            	MOV	L,A	; (HL) <- YHW + XHW + CARRY
+   04e9   7c            	MOV	A,H
+   04ea   88            	ADC	B
+   04eb   67            	MOV	H,A
+   04ec   c1            	POP	B	; RESTORE IP
+   04ed   d5            	PUSH	D	; (S2) <- SUM.LW
+   04ee   c3 44 01      	JMP	HPUSH	; (S1) <- SUM.HW
+                        ;
+   04f1   85            	DB	85H	; MINUS
+   04f2   4d 49 4e 55   	DB	'MINU'
+   04f6   d3            	DB	'S'+80H
+   04f7   d1 04         	DW	DPLUS-5
+   04f9   fb 04         MINUS	DW	$+2	;(S1) <- -(S1)	( 2'S COMPLEMENT )
+   04fb   e1            	POP	H
+   04fc   7d            	MOV	A,L
+   04fd   2f            	CMA
+   04fe   6f            	MOV	L,A
+   04ff   7c            	MOV	A,H
+   0500   2f            	CMA
+   0501   67            	MOV	H,A
+   0502   23            	INX	H
+   0503   c3 44 01      	JMP	HPUSH
+                        ;
+   0506   86            	DB	86H	; DMINUS
+   0507   44 4d 49 4e   	DB	'DMINU'
+   050b   55            
+   050c   d3            	DB	'S'+80H
+   050d   f1 04         	DW	MINUS-8
+   050f   11 05         DMINU	DW	$+2
+   0511   e1            	POP	H	; (HL) <- HW
+   0512   d1            	POP	D	; (DE) <- LW
+   0513   97            	SUB	A
+   0514   93            	SUB	E	; (DE) <- 0 - (DE)
+   0515   5f            	MOV	E,A
+   0516   3e 00         	MVI	A,0
+   0518   9a            	SBB	D
+   0519   57            	MOV	D,A
+   051a   3e 00         	MVI	A,0
+   051c   9d            	SBB	L	; (HL) <- 0 - (HL)
+   051d   6f            	MOV	L,A
+   051e   3e 00         	MVI	A,0
+   0520   9c            	SBB	H
+   0521   67            	MOV	H,A
+   0522   d5            	PUSH	D	; (S2) <- LW
+   0523   c3 44 01      	JMP	HPUSH	; (S1) <- HW
+                        ;
+   0526   84            	DB	84H	; OVER
+   0527   4f 56 45      	DB	'OVE'
+   052a   d2            	DB	'R'+80H
+   052b   06 05         	DW	DMINU-9
+   052d   2f 05         OVER	DW	$+2
+   052f   d1            	POP	D
+   0530   e1            	POP	H
+   0531   e5            	PUSH	H
+   0532   c3 43 01      	JMP	DPUSH
+                        ;
+   0535   84            	DB	84H	; DROP
+   0536   44 52 4f      	DB	'DRO'
+   0539   d0            	DB	'P'+80H
+   053a   26 05         	DW	OVER-7
+   053c   3e 05         DROP	DW	$+2
+   053e   e1            	POP	H
+   053f   c3 45 01      	JMP	NEXT
+                        ;
+   0542   84            	DB	84H	; SWAP
+   0543   53 57 41      	DB	'SWA'
+   0546   d0            	DB	'P'+80H
+   0547   35 05         	DW	DROP-7
+   0549   4b 05         SWAP	DW	$+2
+   054b   e1            	POP	H
+   054c   e3            	XTHL
+   054d   c3 44 01      	JMP	HPUSH
+                        ;
+   0550   83            	DB	83H	; DUP
+   0551   44 55         	DB	'DU'
+   0553   d0            	DB	'P'+80H
+   0554   42 05         	DW	SWAP-7
+   0556   58 05         DUP	DW	$+2
+   0558   e1            	POP	H
+   0559   e5            	PUSH	H
+   055a   c3 44 01      	JMP	HPUSH
+                        ;
+   055d   84            	DB	84H	; 2DUP
+   055e   32 44 55      	DB	'2DU'
+   0561   d0            	DB	'P'+80H
+   0562   50 05         	DW	DUP-6
+   0564   66 05         TDUP	DW	$+2
+   0566   e1            	POP	H
+   0567   d1            	POP	D
+   0568   d5            	PUSH	D
+   0569   e5            	PUSH	H
+   056a   c3 43 01      	JMP	DPUSH
+                        ;
+   056d   82            	DB	82H	; PLUS STORE
+   056e   2b            	DB	'+'
+   056f   a1            	DB	'!'+80H
+   0570   5d 05         	DW	TDUP-7
+   0572   74 05         PSTOR	DW	$+2	;((S1)) <- ((S1)) + (S2)
+   0574   e1            	POP	H	; (HL) <- (S1) = ADDR
+   0575   d1            	POP	D	; (DE) <- (S2) = INCR
+   0576   7e            	MOV	A,M	; ((HL)) <- ((HL)) + (DE)
+   0577   83            	ADD	E
+   0578   77            	MOV	M,A
+   0579   23            	INX	H
+   057a   7e            	MOV	A,M
+   057b   8a            	ADC	D
+   057c   77            	MOV	M,A
+   057d   c3 45 01      	JMP	NEXT
+                        ;
+   0580   86            	DB	86H	; TOGGLE
+   0581   54 4f 47 47   	DB	'TOGGL'
+   0585   4c            
+   0586   c5            	DB	'E'+80H
+   0587   6d 05         	DW	PSTOR-5
+   0589   8b 05         TOGGL	DW	$+2	;((S2)) <- ((S2)) XOR (S1)LB
+   058b   d1            	POP	D	; (E) <- BYTE MASK
+   058c   e1            	POP	H	; (HL) <- ADDR
+   058d   7e            	MOV	A,M
+   058e   ab            	XRA	E
+   058f   77            	MOV	M,A	; (ADDR) <- (ADDR) XOR (E)
+   0590   c3 45 01      	JMP	NEXT
+                        ;
+   0593   81            	DB	81H	; @
+   0594   c0            	DB	'@'+80H
+   0595   80 05         	DW	TOGGL-9
+   0597   99 05         AT	DW	$+2	;(S1) <- ((S1))
+   0599   e1            	POP	H	; (HL) <- ADDR
+   059a   5e            	MOV	E,M	; (DE) <- (ADDR)
+   059b   23            	INX	H
+   059c   56            	MOV	D,M
+   059d   d5            	PUSH	D	; (S1) <- (DE)
+   059e   c3 45 01      	JMP	NEXT
+                        ;
+   05a1   82            	DB	82H	; C@
+   05a2   43            	DB	'C'
+   05a3   c0            	DB	'@'+80H
+   05a4   93 05         	DW	AT-4
+   05a6   a8 05         CAT	DW	$+2	;(S1) <- ((S1))LB
+   05a8   e1            	POP	H	; (HL) <- ADDR
+   05a9   6e            	MOV	L,M	; (HL) <- (ADDR)LB
+   05aa   26 00         	MVI	H,0
+   05ac   c3 44 01      	JMP	HPUSH
+                        ;
+   05af   82            	DB	82H	; 2@
+   05b0   32            	DB	'2'
+   05b1   c0            	DB	'@'+80H
+   05b2   a1 05         	DW	CAT-5
+   05b4   b6 05         TAT	DW	$+2
+   05b6   e1            	POP	H	; (HL) <- ADDR HW
+   05b7   11 02 00      	LXI	D,2
+   05ba   19            	DAD	D	; (HL) <- ADDR LW
+   05bb   5e            	MOV	E,M	; (DE) <- LW
+   05bc   23            	INX	H
+   05bd   56            	MOV	D,M
+   05be   d5            	PUSH	D	; (S2) <- LW
+   05bf   11 fd ff      	LXI	D,-3	; (HL) <- ADDR HW
+   05c2   19            	DAD	D
+   05c3   5e            	MOV	E,M	; (DE) <- HW
+   05c4   23            	INX	H
+   05c5   56            	MOV	D,M
+   05c6   d5            	PUSH	D	; (S1) <- HW
+   05c7   c3 45 01      	JMP	NEXT
+                        ;
+   05ca   81            	DB	81H	; STORE
+   05cb   a1            	DB	'!'+80H
+   05cc   af 05         	DW	TAT-5
+   05ce   d0 05         STORE	DW	$+2	;((S1)) <- (S2)
+   05d0   e1            	POP	H	; (HL) <- (S1) = ADDR
+   05d1   d1            	POP	D	; (DE) <- (S2) = VALUE
+   05d2   73            	MOV	M,E	; ((HL)) <- (DE)
+   05d3   23            	INX	H
+   05d4   72            	MOV	M,D
+   05d5   c3 45 01      	JMP	NEXT
+                        ;
+   05d8   82            	DB	82H	; C STORE
+   05d9   43            	DB	'C'
+   05da   a1            	DB	'!'+80H
+   05db   ca 05         	DW	STORE-4
+   05dd   df 05         CSTOR	DW	$+2	;((S1))LB <- (S2)LB
+   05df   e1            	POP	H	; (HL) <- (S1) = ADDR
+   05e0   d1            	POP	D	; (DE) <- (S2) = BYTE
+   05e1   73            	MOV	M,E	; ((HL))LB <- (E)
+   05e2   c3 45 01      	JMP	NEXT
+                        ;
+   05e5   82            	DB	82H	; 2 STORE
+   05e6   32            	DB	'2'
+   05e7   a1            	DB	'!'+80H
+   05e8   d8 05         	DW	CSTOR-5
+   05ea   ec 05         TSTOR	DW	$+2
+   05ec   e1            	POP	H	; (HL) <- ADDR
+   05ed   d1            	POP	D	; (DE) <- HW
+   05ee   73            	MOV	M,E	; (ADDR) <- HW
+   05ef   23            	INX	H
+   05f0   72            	MOV	M,D
+   05f1   23            	INX	H	; (HL) <- ADDR LW
+   05f2   d1            	POP	D	; (DE) <- LW
+   05f3   73            	MOV	M,E	; (ADDR+2) <- LW
+   05f4   23            	INX	H
+   05f5   72            	MOV	M,D
+   05f6   c3 45 01      	JMP	NEXT
+                        ;
+   05f9   c1            	DB	0C1H	; :
+   05fa   ba            	DB	':'+80H
+   05fb   e5 05         	DW	TSTOR-5
+   05fd   11 06         COLON	DW	DOCOL
+   05ff   aa 09         	DW	QEXEC
+   0601   65 09         	DW	SCSP
+   0603   9d 07         	DW	CURR
+   0605   97 05         	DW	AT
+   0607   90 07         	DW	CONT
+   0609   ce 05         	DW	STORE
+   060b   7f 0e         	DW	CREAT
+   060d   2f 0a         	DW	RBRAC
+   060f   82 0a         	DW	PSCOD
+   0611   2a 28 01      DOCOL	LHLD	RPP
+   0614   2b            	DCX	H	; (R1) <- (IP)
+   0615   70            	MOV	M,B
+   0616   2b            	DCX	H	; (RP) <- (RP) - 2
+   0617   71            	MOV	M,C
+   0618   22 28 01      	SHLD	RPP
+   061b   13            	INX	D	; (DE) <- CFA+2 = (W)
+   061c   4b            	MOV	C,E	; (IP) <- (DE) = (W)
+   061d   42            	MOV	B,D
+   061e   c3 45 01      	JMP	NEXT
+                        ;
+   0621   c1            	DB	0C1H	; ;
+   0622   bb            	DB	';'+80H
+   0623   f9 05         	DW	COLON-4
+   0625   11 06         SEMI	DW	DOCOL
+   0627   d4 09         	DW	QCSP
+   0629   0b 0a         	DW	COMP
+   062b   47 04         	DW	SEMIS
+   062d   44 0a         	DW	SMUDG
+   062f   21 0a         	DW	LBRAC
+   0631   47 04         	DW	SEMIS
+                        ;
+   0633   84            	DB	84H	; NOOP
+   0634   4e 4f 4f      	DB	'NOO'
+   0637   d0            	DB	'P'+80H
+   0638   21 06         	DW	SEMI-4
+   063a   11 06         NOOP	DW	DOCOL
+   063c   47 04         	DW	SEMIS
+                         ;
+   063e   88            	DB	88H	; CONSTANT
+   063f   43 4f 4e 53   	DB	'CONSTAN'
+   0643   54 41 4e      
+   0646   d4            	DB	'T'+80H
+   0647   33 06         	DW	NOOP-7
+   0649   11 06         CON	DW	DOCOL
+   064b   7f 0e         	DW	CREAT
+   064d   44 0a         	DW	SMUDG
+   064f   1f 08         	DW	COMMA
+   0651   82 0a         	DW	PSCOD
+   0653   13            DOCON	INX	D	; (DE) <- PFA
+   0654   eb            	XCHG
+   0655   5e            	MOV	E,M	; (DE) <- (PFA)
+   0656   23            	INX	H
+   0657   56            	MOV	D,M
+   0658   d5            	PUSH	D	; (S1) <- (PFA)
+   0659   c3 45 01      	JMP	NEXT
+                        ;
+   065c   88            	DB	88H	; VARIABLE
+   065d   56 41 52 49   	DB	'VARIABL'
+   0661   41 42 4c      
+   0664   c5            	DB	'E'+80H
+   0665   3e 06         	DW	CON-0BH
+   0667   11 06         VAR	DW	DOCOL
+   0669   49 06         	DW	CON
+   066b   82 0a         	DW	PSCOD
+   066d   13            DOVAR	INX	D	; (DE) <- PFA
+   066e   d5            	PUSH	D	; (S1) <- PFA
+   066f   c3 45 01      	JMP	NEXT
+                        ;
+   0672   84            	DB	84H	; USER
+   0673   55 53 45      	DB	'USE'
+   0676   d2            	DB	'R'+80H
+   0677   5c 06         	DW	VAR-0BH
+   0679   11 06         USER	DW	DOCOL
+   067b   49 06         	DW	CON
+   067d   82 0a         	DW	PSCOD
+   067f   13            DOUSE	INX	D	; (DE) <- PFA
+   0680   eb            	XCHG
+   0681   5e            	MOV	E,M	; (DE) <- USER VARIABLE OFFSET
+   0682   16 00         	MVI	D,0
+   0684   2a 26 01      	LHLD	UP	; (HL) <- USER VARIABLE BASE ADDR
+   0687   19            	DAD	D	; (HL) <- (HL) + (DE)
+   0688   c3 44 01      	JMP	HPUSH	; (S1) <- BASE + OFFSET
+                        ;
+   068b   81            	DB	81H	; 0
+   068c   b0            	DB	'0'+80H
+   068d   72 06         	DW	USER-7
+   068f   53 06         ZERO	DW	DOCON
+   0691   00 00         	DW	0
+                        ;
+   0693   81            	DB	81H	; 1
+   0694   b1            	DB	'1'+80H
+   0695   8b 06         	DW	ZERO-4
+   0697   53 06         ONE	DW	DOCON
+   0699   01 00         	DW	1
+                        ;
+   069b   81            	DB	81H	; 2
+   069c   b2            	DB	'2'+80H
+   069d   93 06         	DW	ONE-4
+   069f   53 06         TWO	DW	DOCON
+   06a1   02 00         	DW	2
+                        ;
+   06a3   81            	DB	81H	; 3
+   06a4   b3            	DB	'3'+80H
+   06a5   9b 06         	DW	TWO-4
+   06a7   53 06         THREE	DW	DOCON
+   06a9   03 00         	DW	3
+                        ;
+   06ab   82            	DB	82H	; BL
+   06ac   42            	DB	'B'
+   06ad   cc            	DB	'L'+80H
+   06ae   a3 06         	DW	THREE-4
+   06b0   53 06         BL	DW	DOCON
+   06b2   20 00         	DW	20H
+                        ;
+   06b4   83            	DB	83H	; C/L ( CHARACTERS/LINE )
+   06b5   43 2f         	DB	'C/'
+   06b7   cc            	DB	'L'+80H
+   06b8   ab 06         	DW	BL-5
+   06ba   53 06         CSLL	DW	DOCON
+   06bc   40 00         	DW	64
+                        ;
+   06be   85            	DB	85H	; FIRST
+   06bf   46 49 52 53   	DB	'FIRS'
+   06c3   d4            	DB	'T'+80H
+   06c4   b4 06         	DW	CSLL-6
+   06c6   53 06         FIRST	DW	DOCON
+   06c8   e0 3b         	DW	BUF1
+                        ;
+   06ca   85            	DB	85H	; LIMIT
+   06cb   4c 49 4d 49   	DB	'LIMI'
+   06cf   d4            	DB	'T'+80H
+   06d0   be 06         	DW	FIRST-8
+   06d2   53 06         LIMIT	DW	DOCON
+   06d4   00 40         	DW	EM
+                        ;
+   06d6   85            	DB	85H	; B/BUF ( BYTES/BUFFER )
+   06d7   42 2f 42 55   	DB	'B/BU'
+   06db   c6            	DB	'F'+80H
+   06dc   ca 06         	DW	LIMIT-8
+   06de   53 06         BBUF	DW	DOCON
+   06e0   80 00         	DW	KBBUF
+                        ;
+   06e2   85            	DB	85H	; B/SCR ( BUFFERS/SCREEN )
+   06e3   42 2f 53 43   	DB	'B/SC'
+   06e7   d2            	DB	'R'+80H
+   06e8   d6 06         	DW	BBUF-8
+   06ea   53 06         BSCR	DW	DOCON
+   06ec   08 00         	DW	400H/KBBUF
+                        ;
+   06ee   87            	DB	87H	; +ORIGIN
+   06ef   2b 4f 52 49   	DB	'+ORIGI'
+   06f3   47 49         
+   06f5   ce            	DB	'N'+80H
+   06f6   e2 06         	DW	BSCR-8
+   06f8   11 06         PORIG	DW	DOCOL
+   06fa   56 01         	DW	LIT
+   06fc   00 01         	DW	ORIG
+   06fe   c9 04         	DW	PLUS
+   0700   47 04         	DW	SEMIS
+                        ;
+                        ;	USER VARIABLES
+                        ;
+   0702   82            	DB	82H	; S0
+   0703   53            	DB	'S'
+   0704   b0            	DB	'0'+80H
+   0705   ee 06         	DW	PORIG-0AH
+   0707   7f 06         SZERO	DW	DOUSE
+   0709   06 00         	DW	6
+                        ;
+   070b   82            	DB	82H	; R0
+   070c   52            	DB	'R'
+   070d   b0            	DB	'0'+80H
+   070e   02 07         	DW	SZERO-5
+   0710   7f 06         RZERO	DW	DOUSE
+   0712   08 00         	DW	8
+                        ;
+   0714   83            	DB	83H	; TIB
+   0715   54 49         	DB	'TI'
+   0717   c2            	DB	'B'+80H
+   0718   0b 07         	DW	RZERO-5
+   071a   7f 06         TIB	DW	DOUSE
+   071c   0a            	DB	0AH
+                        ;
+   071d   85            	DB	85H	; WIDTH
+   071e   57 49 44 54   	DB	'WIDT'
+   0722   c8            	DB	'H'+80H
+   0723   14 07         	DW	TIB-6
+   0725   7f 06         WIDTH	DW	DOUSE
+   0727   0c            	DB	0CH
+                        ;
+   0728   87            	DB	87H	; WARNING
+   0729   57 41 52 4e   	DB	'WARNIN'
+   072d   49 4e         
+   072f   c7            	DB	'G'+80H
+   0730   1d 07         	DW	WIDTH-8
+   0732   7f 06         WARN	DW	DOUSE
+   0734   0e            	DB	0EH
+                        ;
+   0735   85            	DB	85H	; FENCE
+   0736   46 45 4e 43   	DB	'FENC'
+   073a   c5            	DB	'E'+80H
+   073b   28 07         	DW	WARN-0AH
+   073d   7f 06         FENCE	DW	DOUSE
+   073f   10            	DB	10H
+                        ;
+   0740   82            	DB	82H	; DP
+   0741   44            	DB	'D'
+   0742   d0            	DB	'P'+80H
+   0743   35 07         	DW	FENCE-8
+   0745   7f 06         DP	DW	DOUSE
+   0747   12            	DB	12H
+                        ;
+   0748   88            	DB	88H	; VOC-LINK
+   0749   56 4f 43 2d   	DB	'VOC-LIN'
+   074d   4c 49 4e      
+   0750   cb            	DB	'K'+80H
+   0751   40 07         	DW	DP-5
+   0753   7f 06         VOCL	DW	DOUSE
+   0755   14 00         	DW	14H
+                        ;
+   0757   83            	DB	83H	; BLK
+   0758   42 4c         	DB	'BL'
+   075a   cb            	DB	'K'+80H
+   075b   48 07         	DW	VOCL-0BH
+   075d   7f 06         BLK	DW	DOUSE
+   075f   16            	DB	16H
+                        ;
+   0760   82            	DB	82H	; IN
+   0761   49            	DB	'I'
+   0762   ce            	DB	'N'+80H
+   0763   57 07         	DW	BLK-6
+   0765   7f 06         INN	DW	DOUSE
+   0767   18            	DB	18H
+                        ;
+   0768   83            	DB	83H	; OUT
+   0769   4f 55         	DB	'OU'
+   076b   d4            	DB	'T'+80H
+   076c   60 07         	DW	INN-5
+   076e   7f 06         OUTT	DW	DOUSE
+   0770   1a            	DB	1AH
+                        ;
+   0771   83            	DB	83H	; SCR
+   0772   53 43         	DB	'SC'
+   0774   d2            	DB	'R'+80H
+   0775   68 07         	DW	OUTT-6
+   0777   7f 06         SCR	DW	DOUSE
+   0779   1c            	DB	1CH
+                        ;
+   077a   86            	DB	86H	; OFFSET
+   077b   4f 46 46 53   	DB	'OFFSE'
+   077f   45            
+   0780   d4            	DB	'T'+80H
+   0781   71 07         	DW	SCR-6
+   0783   7f 06         OFSET	DW	DOUSE
+   0785   1e            	DB	1EH
+                        ;
+   0786   87            	DB	87H	; CONTEXT
+   0787   43 4f 4e 54   	DB	'CONTEX'
+   078b   45 58         
+   078d   d4            	DB	'T'+80H
+   078e   7a 07         	DW	OFSET-9
+   0790   7f 06         CONT	DW	DOUSE
+   0792   20            	DB	20H
+                        ;
+   0793   87            	DB	87H	; CURRENT
+   0794   43 55 52 52   	DB	'CURREN'
+   0798   45 4e         
+   079a   d4            	DB	'T'+80H
+   079b   86 07         	DW	CONT-0AH
+   079d   7f 06         CURR	DW	DOUSE
+   079f   22            	DB	22H
+                        ;
+   07a0   85            	DB	85H	; STATE
+   07a1   53 54 41 54   	DB	'STAT'
+   07a5   c5            	DB	'E'+80H
+   07a6   93 07         	DW	CURR-0AH
+   07a8   7f 06         STATE	DW	DOUSE
+   07aa   24            	DB	24H
+                        ;
+   07ab   84            	DB	84H	; BASE
+   07ac   42 41 53      	DB	'BAS'
+   07af   c5            	DB	'E'+80H
+   07b0   a0 07         	DW	STATE-8
+   07b2   7f 06         BASE	DW	DOUSE
+   07b4   26            	DB	26H
+                        ;
+   07b5   83            	DB	83H	; DPL
+   07b6   44 50         	DB	'DP'
+   07b8   cc            	DB	'L'+80H
+   07b9   ab 07         	DW	BASE-7
+   07bb   7f 06         DPL	DW	DOUSE
+   07bd   28            	DB	28H
+                        ;
+   07be   83            	DB	83H	; FLD
+   07bf   46 4c         	DB	'FL'
+   07c1   c4            	DB	'D'+80H
+   07c2   b5 07         	DW	DPL-6
+   07c4   7f 06         FLD	DW	DOUSE
+   07c6   2a            	DB	2AH
+                        ;
+   07c7   83            	DB	83H	; CSP
+   07c8   43 53         	DB	'CS'
+   07ca   d0            	DB	'P'+80H
+   07cb   be 07         	DW	FLD-6
+   07cd   7f 06         CSPP	DW	DOUSE
+   07cf   2c            	DB	2CH
+                        ;
+   07d0   82            	DB	82H	; R#
+   07d1   52            	DB	'R'
+   07d2   a3            	DB	'#'+80H
+   07d3   c7 07         	DW	CSPP-6
+   07d5   7f 06         RNUM	DW	DOUSE
+   07d7   2e            	DB	2EH
+                        ;
+   07d8   83            	DB	83H	; HLD
+   07d9   48 4c         	DB	'HL'
+   07db   c4            	DB	'D'+80H
+   07dc   d0 07         	DW	RNUM-5
+   07de   7f 06         HLD	DW	DOUSE
+   07e0   30 00         	DW	30H
+                        ;
+                        ;	END OF USER VARIABLES
+                        ;
+   07e2   82            	DB	82H	; 1+
+   07e3   31            	DB	'1'
+   07e4   ab            	DB	'+'+80H
+   07e5   d8 07         	DW	HLD-6
+   07e7   11 06         ONEP	DW	DOCOL
+   07e9   97 06         	DW	ONE
+   07eb   c9 04         	DW	PLUS
+   07ed   47 04         	DW	SEMIS
+                        ;
+   07ef   82            	DB	82H	; 2+
+   07f0   32            	DB	'2'
+   07f1   ab            	DB	'+'+80H
+   07f2   e2 07         	DW	ONEP-5
+   07f4   11 06         TWOP	DW	DOCOL
+   07f6   9f 06         	DW	TWO
+   07f8   c9 04         	DW	PLUS
+   07fa   47 04         	DW	SEMIS
+                        ;
+   07fc   84            	DB	84H	; HERE
+   07fd   48 45 52      	DB	'HER'
+   0800   c5            	DB	'E'+80H
+   0801   ef 07         	DW	TWOP-5
+   0803   11 06         HERE	DW	DOCOL
+   0805   45 07         	DW	DP
+   0807   97 05         	DW	AT
+   0809   47 04         	DW	SEMIS
+                        ;
+   080b   85            	DB	85H	; ALLOT
+   080c   41 4c 4c 4f   	DB	'ALLO'
+   0810   d4            	DB	'T'+80H
+   0811   fc 07         	DW	HERE-7
+   0813   11 06         ALLOT	DW	DOCOL
+   0815   45 07         	DW	DP
+   0817   72 05         	DW	PSTOR
+   0819   47 04         	DW	SEMIS
+                        ;
+   081b   81            	DB	81H	; ,
+   081c   ac            	DB	','+80H
+   081d   0b 08         	DW	ALLOT-8
+   081f   11 06         COMMA	DW	DOCOL
+   0821   03 08         	DW	HERE
+   0823   ce 05         	DW	STORE
+   0825   9f 06         	DW	TWO
+   0827   13 08         	DW	ALLOT
+   0829   47 04         	DW	SEMIS
+                        ;
+   082b   82            	DB	82H	; C,
+   082c   43            	DB	'C'
+   082d   ac            	DB	','+80H
+   082e   1b 08         	DW	COMMA-4
+   0830   11 06         CCOMM	DW	DOCOL
+   0832   03 08         	DW	HERE
+   0834   dd 05         	DW	CSTOR
+   0836   97 06         	DW	ONE
+   0838   13 08         	DW	ALLOT
+   083a   47 04         	DW	SEMIS
+                        ;
+                        ;	SUBROUTINE USED BY - AND <
+                        ;			; (HL) <- (HL) - (DE)
+   083c   7d            SSUB	MOV	A,L	; LB
+   083d   93            	SUB	E
+   083e   6f            	MOV	L,A
+   083f   7c            	MOV	A,H	; HB
+   0840   9a            	SBB	D
+   0841   67            	MOV	H,A
+   0842   c9            	RET
+                        ;
+   0843   81            	DB	81H	; -
+   0844   ad            	DB	'-'+80H
+   0845   2b 08         	DW	CCOMM-5
+   0847   49 08         SUBB	DW	$+2
+   0849   d1            	POP	D	; (DE) <- (S1) = Y
+   084a   e1            	POP	H	; (HL) <- (S2) = X
+   084b   cd 3c 08      	CALL	SSUB
+   084e   c3 44 01      	JMP	HPUSH	; (S1) <- X - Y
+                        ;
+   0851   81            	DB	81H	; =
+   0852   bd            	DB	'='+80H
+   0853   43 08         	DW	SUBB-4
+   0855   11 06         EQUAL	DW	DOCOL
+   0857   47 08         	DW	SUBB
+   0859   a3 04         	DW	ZEQU
+   085b   47 04         	DW	SEMIS
+                        ;
+   085d   81            	DB	81H	; <
+   085e   bc            	DB	'<'+80H		; X  <  Y
+   085f   51 08         	DW	EQUAL-4		; S2    S1
+   0861   63 08         LESS	DW	$+2
+   0863   d1            	POP	D	; (DE) <- (S1) = Y
+   0864   e1            	POP	H	; (HL) <- (S2) = X
+   0865   7a            	MOV	A,D	; IF X & Y HAVE SAME SIGNS
+   0866   ac            	XRA	H
+   0867   fa 6d 08      	JM	LES1
+   086a   cd 3c 08      	CALL	SSUB	; (HL) <- X - Y
+   086d   24            LES1	INR	H	; IF (HL) >= 0
+   086e   25            	DCR	H
+   086f   fa 78 08      	JM	LES2
+   0872   21 00 00      	LXI	H,0	; THEN X >= Y
+   0875   c3 44 01      	JMP	HPUSH	; (S1) <- FALSE
+   0878   21 01 00      LES2	LXI	H,1	; ELSE X < Y
+   087b   c3 44 01      	JMP	HPUSH	; (S1) <- TRUE
+                        ;
+   087e   82            	DB	82H	; U< ( UNSIGNED < )
+   087f   55            	DB	'U'
+   0880   bc            	DB	'<'+80H
+   0881   5d 08         	DW	LESS-4
+   0883   11 06 64 05   ULESS	DW	DOCOL,TDUP
+   0887   e8 03 b7 04   	DW	XORR,ZLESS
+   088b   92 01 0e 00   	DW	ZBRAN,ULES1-$	; IF
+   088f   3c 05 b7 04   	DW	DROP,ZLESS
+   0893   a3 04         	DW	ZEQU
+   0895   7a 01 08 00   	DW	BRAN,ULES2-$
+   0899   47 08 b7 04   ULES1	DW	SUBB,ZLESS	; ELSE
+   089d   47 04         ULES2	DW	SEMIS		; ENDIF
+                        ;
+   089f   81            	DB	81H	; >
+   08a0   be            	DB	'>'+80H
+   08a1   7e 08         	DW	ULESS-5
+   08a3   11 06         GREAT	DW	DOCOL
+   08a5   49 05         	DW	SWAP
+   08a7   61 08         	DW	LESS
+   08a9   47 04         	DW	SEMIS
+                        ;
+   08ab   83            	DB	83H	; ROT
+   08ac   52 4f         	DB	'RO'
+   08ae   d4            	DB	'T'+80H
+   08af   9f 08         	DW	GREAT-4
+   08b1   b3 08         ROT	DW	$+2
+   08b3   d1            	POP	D
+   08b4   e1            	POP	H
+   08b5   e3            	XTHL
+   08b6   c3 43 01      	JMP	DPUSH
+                        ;
+   08b9   85            	DB	85H	; SPACE
+   08ba   53 50 41 43   	DB	'SPAC'
+   08be   c5            	DB	'E'+80H
+   08bf   ab 08         	DW	ROT-6
+   08c1   11 06         SPACE	DW	DOCOL
+   08c3   b0 06         	DW	BL
+   08c5   e0 02         	DW	EMIT
+   08c7   47 04         	DW	SEMIS
+                        ;
+   08c9   84            	DB	84H	; -DUP
+   08ca   2d 44 55      	DB	'-DU'
+   08cd   d0            	DB	'P'+80H
+   08ce   b9 08         	DW	SPACE-8
+   08d0   11 06         DDUP	DW	DOCOL
+   08d2   56 05         	DW	DUP
+   08d4   92 01         	DW	ZBRAN	; IF
+   08d6   04 00         	DW	DDUP1-$
+   08d8   56 05         	DW	DUP	; ENDIF
+   08da   47 04         DDUP1	DW	SEMIS
+                        ;
+   08dc   88            	DB	88H	; TRAVERSE
+   08dd   54 52 41 56   	DB	'TRAVERS'
+   08e1   45 52 53      
+   08e4   c5            	DB	'E'+80H
+   08e5   c9 08         	DW	DDUP-7
+   08e7   11 06         TRAV	DW	DOCOL
+   08e9   49 05         	DW	SWAP
+   08eb   2d 05         TRAV1	DW	OVER	; BEGIN
+   08ed   c9 04         	DW	PLUS
+   08ef   56 01         	DW	LIT
+   08f1   7f 00         	DW	7FH
+   08f3   2d 05         	DW	OVER
+   08f5   a6 05         	DW	CAT
+   08f7   61 08         	DW	LESS
+   08f9   92 01         	DW	ZBRAN	; UNTIL
+   08fb   f0 ff         	DW	TRAV1-$
+   08fd   49 05         	DW	SWAP
+   08ff   3c 05         	DW	DROP
+   0901   47 04         	DW	SEMIS
+                        ;
+   0903   86            	DB	86H	; LATEST
+   0904   4c 41 54 45   	DB	'LATES'
+   0908   53            
+   0909   d4            	DB	'T'+80H
+   090a   dc 08         	DW	TRAV-0BH
+   090c   11 06         LATES	DW	DOCOL
+   090e   9d 07         	DW	CURR
+   0910   97 05         	DW	AT
+   0912   97 05         	DW	AT
+   0914   47 04         	DW	SEMIS
+                        ;
+   0916   83            	DB	83H	; LFA
+   0917   4c 46         	DB	'LF'
+   0919   c1            	DB	'A'+80H
+   091a   03 09         	DW	LATES-9
+   091c   11 06         LFA	DW	DOCOL
+   091e   56 01         	DW	LIT
+   0920   04 00         	DW	4
+   0922   47 08         	DW	SUBB
+   0924   47 04         	DW	SEMIS
+                        ;
+   0926   83            	DB	83H	; CFA
+   0927   43 46         	DB	'CF'
+   0929   c1            	DB	'A'+80H
+   092a   16 09         	DW	LFA-6
+   092c   11 06         CFA	DW	DOCOL
+   092e   9f 06         	DW	TWO
+   0930   47 08         	DW	SUBB
+   0932   47 04         	DW	SEMIS
+                        ;
+   0934   83            	DB	83H	; NFA
+   0935   4e 46         	DB	'NF'
+   0937   c1            	DB	'A'+80H
+   0938   26 09         	DW	CFA-6
+   093a   11 06         NFA	DW	DOCOL
+   093c   56 01         	DW	LIT
+   093e   05 00         	DW	5
+   0940   47 08         	DW	SUBB
+   0942   56 01         	DW	LIT
+   0944   ff ff         	DW	-1
+   0946   e7 08         	DW	TRAV
+   0948   47 04         	DW	SEMIS
+                        ;
+   094a   83            	DB	83H	; PFA
+   094b   50 46         	DB	'PF'
+   094d   c1            	DB	'A'+80H
+   094e   34 09         	DW	NFA-6
+   0950   11 06         PFA	DW	DOCOL
+   0952   97 06         	DW	ONE
+   0954   e7 08         	DW	TRAV
+   0956   56 01         	DW	LIT
+   0958   05 00         	DW	5
+   095a   c9 04         	DW	PLUS
+   095c   47 04         	DW	SEMIS
+                        ;
+   095e   84            	DB	84H	; STORE CSP
+   095f   21 43 53      	DB	'!CS'
+   0962   d0            	DB	'P'+80H
+   0963   4a 09         	DW	PFA-6
+   0965   11 06         SCSP	DW	DOCOL
+   0967   fb 03         	DW	SPAT
+   0969   cd 07         	DW	CSPP
+   096b   ce 05         	DW	STORE
+   096d   47 04         	DW	SEMIS
+                        ;
+   096f   86            	DB	86H	; ?ERROR
+   0970   3f 45 52 52   	DB	'?ERRO'
+   0974   4f            
+   0975   d2            	DB	'R'+80H
+   0976   5e 09         	DW	SCSP-7
+   0978   11 06         QERR	DW	DOCOL
+   097a   49 05         	DW	SWAP
+   097c   92 01         	DW	ZBRAN	; IF
+   097e   08 00         	DW	QERR1-$
+   0980   13 0e         	DW	ERROR
+   0982   7a 01         	DW	BRAN	; ELSE
+   0984   04 00         	DW	QERR2-$
+   0986   3c 05         QERR1	DW	DROP	; ENDIF
+   0988   47 04         QERR2	DW	SEMIS
+                        ;
+   098a   85            	DB	85H	; ?COMP
+   098b   3f 43 4f 4d   	DB	'?COM'
+   098f   d0            	DB	'P'+80H
+   0990   6f 09         	DW	QERR-9
+   0992   11 06         QCOMP	DW	DOCOL
+   0994   a8 07         	DW	STATE
+   0996   97 05         	DW	AT
+   0998   a3 04         	DW	ZEQU
+   099a   56 01         	DW	LIT
+   099c   11 00         	DW	11H
+   099e   78 09         	DW	QERR
+   09a0   47 04         	DW	SEMIS
+                        ;
+   09a2   85            	DB	85H	; ?EXEC
+   09a3   3f 45 58 45   	DB	'?EXE'
+   09a7   c3            	DB	'C'+80H
+   09a8   8a 09         	DW	QCOMP-8
+   09aa   11 06         QEXEC	DW	DOCOL
+   09ac   a8 07         	DW	STATE
+   09ae   97 05         	DW	AT
+   09b0   56 01         	DW	LIT
+   09b2   12 00         	DW	12H
+   09b4   78 09         	DW	QERR
+   09b6   47 04         	DW	SEMIS
+                        ;
+   09b8   86            	DB	86H	; ?PAIRS
+   09b9   3f 50 41 49   	DB	'?PAIR'
+   09bd   52            
+   09be   d3            	DB	'S'+80H
+   09bf   a2 09         	DW	QEXEC-8
+   09c1   11 06         QPAIR	DW	DOCOL
+   09c3   47 08         	DW	SUBB
+   09c5   56 01         	DW	LIT
+   09c7   13 00         	DW	13H
+   09c9   78 09         	DW	QERR
+   09cb   47 04         	DW	SEMIS
+                        ;
+   09cd   84            	DB	84H	; ?CSP
+   09ce   3f 43 53      	DB	'?CS'
+   09d1   d0            	DB	'P'+80H
+   09d2   b8 09         	DW	QPAIR-9
+   09d4   11 06         QCSP	DW	DOCOL
+   09d6   fb 03         	DW	SPAT
+   09d8   cd 07         	DW	CSPP
+   09da   97 05         	DW	AT
+   09dc   47 08         	DW	SUBB
+   09de   56 01         	DW	LIT
+   09e0   14 00         	DW	14H
+   09e2   78 09         	DW	QERR
+   09e4   47 04         	DW	SEMIS
+                        ;
+   09e6   88            	DB	88H	; ?LOADING
+   09e7   3f 4c 4f 41   	DB	'?LOADIN'
+   09eb   44 49 4e      
+   09ee   c7            	DB	'G'+80H
+   09ef   cd 09         	DW	QCSP-7
+   09f1   11 06         QLOAD	DW	DOCOL
+   09f3   5d 07         	DW	BLK
+   09f5   97 05         	DW	AT
+   09f7   a3 04         	DW	ZEQU
+   09f9   56 01         	DW	LIT
+   09fb   16 00         	DW	16H
+   09fd   78 09         	DW	QERR
+   09ff   47 04         	DW	SEMIS
+                        ;
+   0a01   87            	DB	87H	; COMPILE
+   0a02   43 4f 4d 50   	DB	'COMPIL'
+   0a06   49 4c         
+   0a08   c5            	DB	'E'+80H
+   0a09   e6 09         	DW	QLOAD-0BH
+   0a0b   11 06         COMP	DW	DOCOL
+   0a0d   92 09         	DW	QCOMP
+   0a0f   88 04         	DW	FROMR
+   0a11   56 05         	DW	DUP
+   0a13   f4 07         	DW	TWOP
+   0a15   72 04         	DW	TOR
+   0a17   97 05         	DW	AT
+   0a19   1f 08         	DW	COMMA
+   0a1b   47 04         	DW	SEMIS
+                        ;
+   0a1d   c1            	DB	0C1H	; [
+   0a1e   db            	DB	'['+80H
+   0a1f   01 0a         	DW	COMP-0AH
+   0a21   11 06         LBRAC	DW	DOCOL
+   0a23   8f 06         	DW	ZERO
+   0a25   a8 07         	DW	STATE
+   0a27   ce 05         	DW	STORE
+   0a29   47 04         	DW	SEMIS
+                        ;
+   0a2b   81            	DB	81H	; ]
+   0a2c   dd            	DB	']'+80H
+   0a2d   1d 0a         	DW	LBRAC-4
+   0a2f   11 06         RBRAC	DW	DOCOL
+   0a31   56 01 c0 00   	DW	LIT,0C0H
+   0a35   a8 07 ce 05   	DW	STATE,STORE
+   0a39   47 04         	DW	SEMIS
+                        ;
+   0a3b   86            	DB	86H	; SMUDGE
+   0a3c   53 4d 55 44   	DB	'SMUDG'
+   0a40   47            
+   0a41   c5            	DB	'E'+80H
+   0a42   2b 0a         	DW	RBRAC-4
+   0a44   11 06         SMUDG	DW	DOCOL
+   0a46   0c 09         	DW	LATES
+   0a48   56 01         	DW	LIT
+   0a4a   20 00         	DW	20H
+   0a4c   89 05         	DW	TOGGL
+   0a4e   47 04         	DW	SEMIS
+                        ;
+   0a50   83            	DB	83H	; HEX
+   0a51   48 45         	DB	'HE'
+   0a53   d8            	DB	'X'+80H
+   0a54   3b 0a         	DW	SMUDG-9
+   0a56   11 06         HEX	DW	DOCOL
+   0a58   56 01         	DW	LIT
+   0a5a   10 00         	DW	10H
+   0a5c   b2 07         	DW	BASE
+   0a5e   ce 05         	DW	STORE
+   0a60   47 04         	DW	SEMIS
+                        ;
+   0a62   87            	DB	87H	; DECIMAL
+   0a63   44 45 43 49   	DB	'DECIMA'
+   0a67   4d 41         
+   0a69   cc            	DB	'L'+80H
+   0a6a   50 0a         	DW	HEX-6
+   0a6c   11 06         DEC	DW	DOCOL
+   0a6e   56 01         	DW	LIT
+   0a70   0a 00         	DW	0AH
+   0a72   b2 07         	DW	BASE
+   0a74   ce 05         	DW	STORE
+   0a76   47 04         	DW	SEMIS
+                        ;
+   0a78   87            	DB	87H	; (;CODE)
+   0a79   28 3b 43 4f   	DB	'(;CODE'
+   0a7d   44 45         
+   0a7f   a9            	DB	')'+80H
+   0a80   62 0a         	DW	DEC-0AH
+   0a82   11 06         PSCOD	DW	DOCOL
+   0a84   88 04         	DW	FROMR
+   0a86   0c 09         	DW	LATES
+   0a88   50 09         	DW	PFA
+   0a8a   2c 09         	DW	CFA
+   0a8c   ce 05         	DW	STORE
+   0a8e   47 04         	DW	SEMIS
+                        ;
+   0a90   c5            	DB	0C5H	; ;CODE
+   0a91   3b 43 4f 44   	DB	';COD'
+   0a95   c5            	DB	'E'+80H
+   0a96   78 0a         	DW	PSCOD-0AH
+   0a98   11 06         SEMIC	DW	DOCOL
+   0a9a   d4 09         	DW	QCSP
+   0a9c   0b 0a         	DW	COMP
+   0a9e   82 0a         	DW	PSCOD
+   0aa0   21 0a         	DW	LBRAC
+   0aa2   3a 06         SEMI1	DW	NOOP	; ( ASSEMBLER )
+   0aa4   47 04         	DW	SEMIS
+                        ;
+   0aa6   87            	DB	87H	; <BUILDS
+   0aa7   3c 42 55 49   	DB	'<BUILD'
+   0aab   4c 44         
+   0aad   d3            	DB	'S'+80H
+   0aae   90 0a         	DW	SEMIC-8
+   0ab0   11 06         BUILD	DW	DOCOL
+   0ab2   8f 06         	DW	ZERO
+   0ab4   49 06         	DW	CON
+   0ab6   47 04         	DW	SEMIS
+                        ;
+   0ab8   85            	DB	85H	; DOES>
+   0ab9   44 4f 45 53   	DB	'DOES'
+   0abd   be            	DB	'>'+80H
+   0abe   a6 0a         	DW	BUILD-0AH
+   0ac0   11 06         DOES	DW	DOCOL
+   0ac2   88 04         	DW	FROMR
+   0ac4   0c 09         	DW	LATES
+   0ac6   50 09         	DW	PFA
+   0ac8   ce 05         	DW	STORE
+   0aca   82 0a         	DW	PSCOD
+   0acc   2a 28 01      DODOE	LHLD	RPP	; (HL) <- (RP)
+   0acf   2b            	DCX	H
+   0ad0   70            	MOV	M,B	; (R1) <- (IP) = PFA = (SUBSTITUTE CFA)
+   0ad1   2b            	DCX	H
+   0ad2   71            	MOV	M,C
+   0ad3   22 28 01      	SHLD	RPP	; (RP) <- (RP) - 2
+   0ad6   13            	INX	D	; (DE) <- PFA = (SUBSTITUTE CFA)
+   0ad7   eb            	XCHG
+   0ad8   4e            	MOV	C,M	; (IP) <- (SUBSTITUTE CFA)
+   0ad9   23            	INX	H
+   0ada   46            	MOV	B,M
+   0adb   23            	INX	H
+   0adc   c3 44 01      	JMP	HPUSH	; (S1) <- PFA+2 = SUBSTITUTE PFA
+                        ;
+   0adf   85            	DB	85H	; COUNT
+   0ae0   43 4f 55 4e   	DB	'COUN'
+   0ae4   d4            	DB	'T'+80H
+   0ae5   b8 0a         	DW	DOES-8
+   0ae7   11 06         COUNT	DW	DOCOL
+   0ae9   56 05         	DW	DUP
+   0aeb   e7 07         	DW	ONEP
+   0aed   49 05         	DW	SWAP
+   0aef   a6 05         	DW	CAT
+   0af1   47 04         	DW	SEMIS
+                        ;
+   0af3   84            	DB	84H	; TYPE
+   0af4   54 59 50      	DB	'TYP'
+   0af7   c5            	DB	'E'+80H
+   0af8   df 0a         	DW	COUNT-8
+   0afa   11 06         TYPE	DW	DOCOL
+   0afc   d0 08         	DW	DDUP
+   0afe   92 01         	DW	ZBRAN	; IF
+   0b00   18 00         	DW	TYPE1-$
+   0b02   2d 05         	DW	OVER
+   0b04   c9 04         	DW	PLUS
+   0b06   49 05         	DW	SWAP
+   0b08   ef 01         	DW	XDO	; DO
+   0b0a   0b 02         TYPE2	DW	IDO
+   0b0c   a6 05         	DW	CAT
+   0b0e   e0 02         	DW	EMIT
+   0b10   a8 01         	DW	XLOOP	; LOOP
+   0b12   f8 ff         	DW	TYPE2-$
+   0b14   7a 01         	DW	BRAN	; ELSE
+   0b16   04 00         	DW	TYPE3-$
+   0b18   3c 05         TYPE1	DW	DROP	; ENDIF
+   0b1a   47 04         TYPE3	DW	SEMIS
+                        ;
+   0b1c   89            	DB	89H	; -TRAILING
+   0b1d   2d 54 52 41   	DB	'-TRAILIN'
+   0b21   49 4c 49 4e   
+   0b25   c7            	DB	'G'+80H
+   0b26   f3 0a         	DW	TYPE-7
+   0b28   11 06         DTRAI	DW	DOCOL
+   0b2a   56 05         	DW	DUP
+   0b2c   8f 06         	DW	ZERO
+   0b2e   ef 01         	DW	XDO	; DO
+   0b30   2d 05         DTRA1	DW	OVER
+   0b32   2d 05         	DW	OVER
+   0b34   c9 04         	DW	PLUS
+   0b36   97 06         	DW	ONE
+   0b38   47 08         	DW	SUBB
+   0b3a   a6 05         	DW	CAT
+   0b3c   b0 06         	DW	BL
+   0b3e   47 08         	DW	SUBB
+   0b40   92 01         	DW	ZBRAN	; IF
+   0b42   08 00         	DW	DTRA2-$
+   0b44   5e 04         	DW	LEAVE
+   0b46   7a 01         	DW	BRAN	; ELSE
+   0b48   06 00         	DW	DTRA3-$
+   0b4a   97 06         DTRA2	DW	ONE
+   0b4c   47 08         	DW	SUBB	; ENDIF
+   0b4e   a8 01         DTRA3	DW	XLOOP	; LOOP
+   0b50   e0 ff         	DW	DTRA1-$
+   0b52   47 04         	DW	SEMIS
+                        ;
+   0b54   84            	DB	84H	; (.")
+   0b55   28 2e 22      	DB	'(."'
+   0b58   a9            	DB	')'+80H
+   0b59   1c 0b         	DW	DTRAI-0CH
+   0b5b   11 06         PDOTQ	DW	DOCOL
+   0b5d   9c 04         	DW	RR
+   0b5f   e7 0a         	DW	COUNT
+   0b61   56 05         	DW	DUP
+   0b63   e7 07         	DW	ONEP
+   0b65   88 04         	DW	FROMR
+   0b67   c9 04         	DW	PLUS
+   0b69   72 04         	DW	TOR
+   0b6b   fa 0a         	DW	TYPE
+   0b6d   47 04         	DW	SEMIS
+                        ;
+   0b6f   c2            	DB	0C2H	; ."
+   0b70   2e            	DB	'.'
+   0b71   a2            	DB	'"'+80H
+   0b72   54 0b         	DW	PDOTQ-7
+   0b74   11 06         DOTQ	DW	DOCOL
+   0b76   56 01         	DW	LIT
+   0b78   22 00         	DW	22H
+   0b7a   a8 07         	DW	STATE
+   0b7c   97 05         	DW	AT
+   0b7e   92 01         	DW	ZBRAN	; IF
+   0b80   14 00         	DW	DOTQ1-$
+   0b82   0b 0a         	DW	COMP
+   0b84   5b 0b         	DW	PDOTQ
+   0b86   e5 0c         	DW	WORD
+   0b88   03 08         	DW	HERE
+   0b8a   a6 05         	DW	CAT
+   0b8c   e7 07         	DW	ONEP
+   0b8e   13 08         	DW	ALLOT
+   0b90   7a 01         	DW	BRAN	; ELSE
+   0b92   0a 00         	DW	DOTQ2-$
+   0b94   e5 0c         DOTQ1	DW	WORD
+   0b96   03 08         	DW	HERE
+   0b98   e7 0a         	DW	COUNT
+   0b9a   fa 0a         	DW	TYPE	; ENDIF
+   0b9c   47 04         DOTQ2	DW	SEMIS
+                        ;
+   0b9e   86            	DB	86H	; EXPECT
+   0b9f   45 58 50 45   	DB	'EXPEC'
+   0ba3   43            
+   0ba4   d4            	DB	'T'+80H
+   0ba5   6f 0b         	DW	DOTQ-5
+   0ba7   11 06         EXPEC	DW	DOCOL
+   0ba9   2d 05         	DW	OVER
+   0bab   c9 04         	DW	PLUS
+   0bad   2d 05         	DW	OVER
+   0baf   ef 01         	DW	XDO	; DO
+   0bb1   f2 02         EXPE1	DW	KEY
+   0bb3   56 05         	DW	DUP
+   0bb5   56 01         	DW	LIT
+   0bb7   0e 00         	DW	0EH
+   0bb9   f8 06         	DW	PORIG
+   0bbb   97 05         	DW	AT
+   0bbd   55 08         	DW	EQUAL
+   0bbf   92 01         	DW	ZBRAN	; IF
+   0bc1   2a 00         	DW	EXPE2-$
+   0bc3   3c 05         	DW	DROP
+   0bc5   56 05         	DW	DUP
+   0bc7   0b 02         	DW	IDO
+   0bc9   55 08         	DW	EQUAL
+   0bcb   56 05         	DW	DUP
+   0bcd   88 04         	DW	FROMR
+   0bcf   9f 06         	DW	TWO
+   0bd1   47 08         	DW	SUBB
+   0bd3   c9 04         	DW	PLUS
+   0bd5   72 04         	DW	TOR
+   0bd7   92 01         	DW	ZBRAN	; IF
+   0bd9   0a 00         	DW	EXPE6-$
+   0bdb   56 01         	DW	LIT
+   0bdd   07 00         	DW	BELL
+   0bdf   7a 01         	DW	BRAN	; ELSE
+   0be1   06 00         	DW	EXPE7-$
+   0be3   56 01         EXPE6	DW	LIT
+   0be5   08 00         	DW	BSOUT	; ENDIF
+   0be7   7a 01         EXPE7	DW	BRAN	; ELSE
+   0be9   28 00         	DW	EXPE3-$
+   0beb   56 05         EXPE2	DW	DUP
+   0bed   56 01         	DW	LIT
+   0bef   0d 00         	DW	0DH
+   0bf1   55 08         	DW	EQUAL
+   0bf3   92 01         	DW	ZBRAN	; IF
+   0bf5   0e 00         	DW	EXPE4-$
+   0bf7   5e 04         	DW	LEAVE
+   0bf9   3c 05         	DW	DROP
+   0bfb   b0 06         	DW	BL
+   0bfd   8f 06         	DW	ZERO
+   0bff   7a 01         	DW	BRAN	; ELSE
+   0c01   04 00         	DW	EXPE5-$
+   0c03   56 05         EXPE4	DW	DUP	; ENDIF
+   0c05   0b 02         EXPE5	DW	IDO
+   0c07   dd 05         	DW	CSTOR
+   0c09   8f 06         	DW	ZERO
+   0c0b   0b 02         	DW	IDO
+   0c0d   e7 07         	DW	ONEP
+   0c0f   ce 05         	DW	STORE	; ENDIF
+   0c11   e0 02         EXPE3	DW	EMIT
+   0c13   a8 01         	DW	XLOOP	; LOOP
+   0c15   9c ff         	DW	EXPE1-$
+   0c17   3c 05         	DW	DROP
+   0c19   47 04         	DW	SEMIS
+                        ;
+   0c1b   85            	DB	85H	; QUERY
+   0c1c   51 55 45 52   	DB	'QUER'
+   0c20   d9            	DB	'Y'+80H
+   0c21   9e 0b         	DW	EXPEC-9
+   0c23   11 06         QUERY	DW	DOCOL
+   0c25   1a 07         	DW	TIB
+   0c27   97 05         	DW	AT
+   0c29   56 01         	DW	LIT
+   0c2b   50 00         	DW	50H
+   0c2d   a7 0b         	DW	EXPEC
+   0c2f   8f 06         	DW	ZERO
+   0c31   65 07         	DW	INN
+   0c33   ce 05         	DW	STORE
+   0c35   47 04         	DW	SEMIS
+                        ;
+   0c37   c1            	DB	0C1H	; 0 (NULL)
+   0c38   80            	DB	80H
+   0c39   1b 0c         	DW	QUERY-8
+   0c3b   11 06         NULL	DW	DOCOL
+   0c3d   5d 07         	DW	BLK
+   0c3f   97 05         	DW	AT
+   0c41   92 01         	DW	ZBRAN	; IF
+   0c43   2a 00         	DW	NULL1-$
+   0c45   97 06         	DW	ONE
+   0c47   5d 07         	DW	BLK
+   0c49   72 05         	DW	PSTOR
+   0c4b   8f 06         	DW	ZERO
+   0c4d   65 07         	DW	INN
+   0c4f   ce 05         	DW	STORE
+   0c51   5d 07         	DW	BLK
+   0c53   97 05         	DW	AT
+   0c55   ea 06         	DW	BSCR
+   0c57   97 06         	DW	ONE
+   0c59   47 08         	DW	SUBB
+   0c5b   c3 03         	DW	ANDD
+   0c5d   a3 04         	DW	ZEQU
+   0c5f   92 01         	DW	ZBRAN	; IF
+   0c61   08 00         	DW	NULL2-$
+   0c63   aa 09         	DW	QEXEC
+   0c65   88 04         	DW	FROMR
+   0c67   3c 05         	DW	DROP	; ENDIF
+   0c69   7a 01         NULL2	DW	BRAN	; ELSE
+   0c6b   06 00         	DW	NULL3-$
+   0c6d   88 04         NULL1	DW	FROMR
+   0c6f   3c 05         	DW	DROP	; ENDIF
+   0c71   47 04         NULL3	DW	SEMIS
+                        ;
+   0c73   84            	DB	84H	; FILL
+   0c74   46 49 4c      	DB	'FIL'
+   0c77   cc            	DB	'L'+80H
+   0c78   37 0c         	DW	NULL-4
+   0c7a   7c 0c         FILL	DW	$+2
+   0c7c   69            	MOV	L,C
+   0c7d   60            	MOV	H,B
+   0c7e   d1            	POP	D
+   0c7f   c1            	POP	B
+   0c80   e3            	XTHL
+   0c81   eb            	XCHG
+   0c82   78            FILL1	MOV	A,B	; BEGIN
+   0c83   b1            	ORA	C
+   0c84   ca 8e 0c      	JZ	FILL2	; WHILE
+   0c87   7d            	MOV	A,L
+   0c88   12            	STAX	D
+   0c89   13            	INX	D
+   0c8a   0b            	DCX	B
+   0c8b   c3 82 0c      	JMP	FILL1	; REPEAT
+   0c8e   c1            FILL2	POP	B
+   0c8f   c3 45 01      	JMP	NEXT
+                        ;
+   0c92   85            	DB	85H	; ERASE
+   0c93   45 52 41 53   	DB	'ERAS'
+   0c97   c5            	DB	'E'+80H
+   0c98   73 0c         	DW	FILL-7
+   0c9a   11 06         ERASEE	DW	DOCOL
+   0c9c   8f 06         	DW	ZERO
+   0c9e   7a 0c         	DW	FILL
+   0ca0   47 04         	DW	SEMIS
+                        ;
+   0ca2   86            	DB	86H	; BLANKS
+   0ca3   42 4c 41 4e   	DB	'BLANK'
+   0ca7   4b            
+   0ca8   d3            	DB	'S'+80H
+   0ca9   92 0c         	DW	ERASEE-8
+   0cab   11 06         BLANK	DW	DOCOL
+   0cad   b0 06         	DW	BL
+   0caf   7a 0c         	DW	FILL
+   0cb1   47 04         	DW	SEMIS
+                        ;
+   0cb3   84            	DB	84H	; HOLD
+   0cb4   48 4f 4c      	DB	'HOL'
+   0cb7   c4            	DB	'D'+80H
+   0cb8   a2 0c         	DW	BLANK-9
+   0cba   11 06         HOLD	DW	DOCOL
+   0cbc   56 01         	DW	LIT
+   0cbe   ff ff         	DW	-1
+   0cc0   de 07         	DW	HLD
+   0cc2   72 05         	DW	PSTOR
+   0cc4   de 07         	DW	HLD
+   0cc6   97 05         	DW	AT
+   0cc8   dd 05         	DW	CSTOR
+   0cca   47 04         	DW	SEMIS
+                        ;
+   0ccc   83            	DB	83H	; PAD
+   0ccd   50 41         	DB	'PA'
+   0ccf   c4            	DB	'D'+80H
+   0cd0   b3 0c         	DW	HOLD-7
+   0cd2   11 06         PAD	DW	DOCOL
+   0cd4   03 08         	DW	HERE
+   0cd6   56 01         	DW	LIT
+   0cd8   44 00         	DW	44H
+   0cda   c9 04         	DW	PLUS
+   0cdc   47 04         	DW	SEMIS
+                        ;
+   0cde   84            	DB	84H	; WORD
+   0cdf   57 4f 52      	DB	'WOR'
+   0ce2   c4            	DB	'D'+80H
+   0ce3   cc 0c         	DW	PAD-6
+   0ce5   11 06         WORD	DW	DOCOL
+   0ce7   5d 07         	DW	BLK
+   0ce9   97 05         	DW	AT
+   0ceb   92 01         	DW	ZBRAN	; IF
+   0ced   0c 00         	DW	WORD1-$
+   0cef   5d 07         	DW	BLK
+   0cf1   97 05         	DW	AT
+   0cf3   21 14         	DW	BLOCK
+   0cf5   7a 01         	DW	BRAN	; ELSE
+   0cf7   06 00         	DW	WORD2-$
+   0cf9   1a 07         WORD1	DW	TIB
+   0cfb   97 05         	DW	AT	; ENDIF
+   0cfd   65 07         WORD2	DW	INN
+   0cff   97 05         	DW	AT
+   0d01   c9 04         	DW	PLUS
+   0d03   49 05         	DW	SWAP
+   0d05   9c 02         	DW	ENCL
+   0d07   03 08         	DW	HERE
+   0d09   56 01         	DW	LIT
+   0d0b   22 00         	DW	22H
+   0d0d   ab 0c         	DW	BLANK
+   0d0f   65 07         	DW	INN
+   0d11   72 05         	DW	PSTOR
+   0d13   2d 05         	DW	OVER
+   0d15   47 08         	DW	SUBB
+   0d17   72 04         	DW	TOR
+   0d19   9c 04         	DW	RR
+   0d1b   03 08         	DW	HERE
+   0d1d   dd 05         	DW	CSTOR
+   0d1f   c9 04         	DW	PLUS
+   0d21   03 08         	DW	HERE
+   0d23   e7 07         	DW	ONEP
+   0d25   88 04         	DW	FROMR
+   0d27   1d 03         	DW	CMOVE
+   0d29   47 04         	DW	SEMIS
+                        ;
+   0d2b   88            	DB	88H	; (NUMBER)
+   0d2c   28 4e 55 4d   	DB	'(NUMBER'
+   0d30   42 45 52      
+   0d33   a9            	DB	')'+80H
+   0d34   de 0c         	DW	WORD-7
+   0d36   11 06         PNUMB	DW	DOCOL
+   0d38   e7 07         PNUM1	DW	ONEP	; BEGIN
+   0d3a   56 05         	DW	DUP
+   0d3c   72 04         	DW	TOR
+   0d3e   a6 05         	DW	CAT
+   0d40   b2 07         	DW	BASE
+   0d42   97 05         	DW	AT
+   0d44   1f 02         	DW	DIGIT
+   0d46   92 01         	DW	ZBRAN	; WHILE
+   0d48   2c 00         	DW	PNUM2-$
+   0d4a   49 05         	DW	SWAP
+   0d4c   b2 07         	DW	BASE
+   0d4e   97 05         	DW	AT
+   0d50   3a 03         	DW	USTAR
+   0d52   3c 05         	DW	DROP
+   0d54   b1 08         	DW	ROT
+   0d56   b2 07         	DW	BASE
+   0d58   97 05         	DW	AT
+   0d5a   3a 03         	DW	USTAR
+   0d5c   d6 04         	DW	DPLUS
+   0d5e   bb 07         	DW	DPL
+   0d60   97 05         	DW	AT
+   0d62   e7 07         	DW	ONEP
+   0d64   92 01         	DW	ZBRAN	; IF
+   0d66   08 00         	DW	PNUM3-$
+   0d68   97 06         	DW	ONE
+   0d6a   bb 07         	DW	DPL
+   0d6c   72 05         	DW	PSTOR	; ENDIF
+   0d6e   88 04         PNUM3	DW	FROMR
+   0d70   7a 01         	DW	BRAN	; REPEAT
+   0d72   c6 ff         	DW	PNUM1-$
+   0d74   88 04         PNUM2	DW	FROMR
+   0d76   47 04         	DW	SEMIS
+                        ;
+   0d78   86            	DB	86H	; NUMBER
+   0d79   4e 55 4d 42   	DB	'NUMBE'
+   0d7d   45            
+   0d7e   d2            	DB	'R'+80H
+   0d7f   2b 0d         	DW	PNUMB-0BH
+   0d81   11 06         NUMB	DW	DOCOL
+   0d83   8f 06         	DW	ZERO
+   0d85   8f 06         	DW	ZERO
+   0d87   b1 08         	DW	ROT
+   0d89   56 05         	DW	DUP
+   0d8b   e7 07         	DW	ONEP
+   0d8d   a6 05         	DW	CAT
+   0d8f   56 01         	DW	LIT
+   0d91   2d 00         	DW	2DH
+   0d93   55 08         	DW	EQUAL
+   0d95   56 05         	DW	DUP
+   0d97   72 04         	DW	TOR
+   0d99   c9 04         	DW	PLUS
+   0d9b   56 01         	DW	LIT
+   0d9d   ff ff         	DW	-1
+   0d9f   bb 07         NUMB1	DW	DPL	; BEGIN
+   0da1   ce 05         	DW	STORE
+   0da3   36 0d         	DW	PNUMB
+   0da5   56 05         	DW	DUP
+   0da7   a6 05         	DW	CAT
+   0da9   b0 06         	DW	BL
+   0dab   47 08         	DW	SUBB
+   0dad   92 01         	DW	ZBRAN	; WHILE
+   0daf   16 00         	DW	NUMB2-$
+   0db1   56 05         	DW	DUP
+   0db3   a6 05         	DW	CAT
+   0db5   56 01         	DW	LIT
+   0db7   2e 00         	DW	2EH
+   0db9   47 08         	DW	SUBB
+   0dbb   8f 06         	DW	ZERO
+   0dbd   78 09         	DW	QERR
+   0dbf   8f 06         	DW	ZERO
+   0dc1   7a 01         	DW	BRAN	; REPEAT
+   0dc3   dc ff         	DW	NUMB1-$
+   0dc5   3c 05         NUMB2	DW	DROP
+   0dc7   88 04         	DW	FROMR
+   0dc9   92 01         	DW	ZBRAN	; IF
+   0dcb   04 00         	DW	NUMB3-$
+   0dcd   0f 05         	DW	DMINU	; ENDIF
+   0dcf   47 04         NUMB3	DW	SEMIS
+                        ;
+   0dd1   85            	DB	85H	; -FIND	(0-3) SUCCESS
+   0dd2   2d 46 49 4e   	DB	'-FIN'	; (0-1) FAILURE
+   0dd6   c4            	DB	'D'+80H
+   0dd7   78 0d         	DW	NUMB-9
+   0dd9   11 06         DFIND	DW	DOCOL
+   0ddb   b0 06         	DW	BL
+   0ddd   e5 0c         	DW	WORD
+   0ddf   03 08         	DW	HERE
+   0de1   90 07         	DW	CONT
+   0de3   97 05         	DW	AT
+   0de5   97 05         	DW	AT
+   0de7   4d 02         	DW	PFIND
+   0de9   56 05         	DW	DUP
+   0deb   a3 04         	DW	ZEQU
+   0ded   92 01         	DW	ZBRAN	; IF
+   0def   0a 00         	DW	DFIN1-$
+   0df1   3c 05         	DW	DROP
+   0df3   03 08         	DW	HERE
+   0df5   0c 09         	DW	LATES
+   0df7   4d 02         	DW	PFIND	; ENDIF
+   0df9   47 04         DFIN1	DW	SEMIS
+                        ;
+   0dfb   87            	DB	87H	; (ABORT)
+   0dfc   28 41 42 4f   	DB	'(ABORT'
+   0e00   52 54         
+   0e02   a9            	DB	')'+80H
+   0e03   d1 0d         	DW	DFIND-8
+   0e05   11 06         PABOR	DW	DOCOL
+   0e07   58 10         	DW	ABORT
+   0e09   47 04         	DW	SEMIS
+                        ;
+   0e0b   85            	DB	85H	; ERROR
+   0e0c   45 52 52 4f   	DB	'ERRO'
+   0e10   d2            	DB	'R'+80H
+   0e11   fb 0d         	DW	PABOR-0AH
+   0e13   11 06         ERROR	DW	DOCOL
+   0e15   32 07         	DW	WARN
+   0e17   97 05         	DW	AT
+   0e19   b7 04         	DW	ZLESS
+   0e1b   92 01         	DW	ZBRAN	; IF
+   0e1d   04 00         	DW	ERRO1-$
+   0e1f   05 0e         	DW	PABOR	; ENDIF
+   0e21   03 08         ERRO1	DW	HERE
+   0e23   e7 0a         	DW	COUNT
+   0e25   fa 0a         	DW	TYPE
+   0e27   5b 0b         	DW	PDOTQ
+   0e29   02            	DB	2
+   0e2a   3f 20         	DB	'? '
+   0e2c   70 12         	DW	MESS
+   0e2e   0a 04         	DW	SPSTO
+                        ;	CHANGE FROM FIG MODEL
+                        ;	DW	INN,AT,BLK,AT
+   0e30   5d 07 97 05   	DW	BLK,AT
+   0e34   d0 08         	DW	DDUP
+   0e36   92 01 0a 00   	DW	ZBRAN,ERRO2-$	; IF
+   0e3a   65 07 97 05   	DW	INN,AT
+   0e3e   49 05         	DW	SWAP		; ENDIF
+   0e40   2b 10         ERRO2	DW	QUIT
+                        ;
+   0e42   83            	DB	83H	; ID.
+   0e43   49 44         	DB	'ID'
+   0e45   ae            	DB	'.'+80H
+   0e46   0b 0e         	DW	ERROR-8
+   0e48   11 06         IDDOT	DW	DOCOL
+   0e4a   d2 0c         	DW	PAD
+   0e4c   56 01         	DW	LIT
+   0e4e   20 00         	DW	20H
+   0e50   56 01         	DW	LIT
+   0e52   5f 00         	DW	5FH
+   0e54   7a 0c         	DW	FILL
+   0e56   56 05         	DW	DUP
+   0e58   50 09         	DW	PFA
+   0e5a   1c 09         	DW	LFA
+   0e5c   2d 05         	DW	OVER
+   0e5e   47 08         	DW	SUBB
+   0e60   d2 0c         	DW	PAD
+   0e62   49 05         	DW	SWAP
+   0e64   1d 03         	DW	CMOVE
+   0e66   d2 0c         	DW	PAD
+   0e68   e7 0a         	DW	COUNT
+   0e6a   56 01         	DW	LIT
+   0e6c   1f 00         	DW	1FH
+   0e6e   c3 03         	DW	ANDD
+   0e70   fa 0a         	DW	TYPE
+   0e72   c1 08         	DW	SPACE
+   0e74   47 04         	DW	SEMIS
+                        ;
+   0e76   86            	DB	86H	; CREATE
+   0e77   43 52 45 41   	DB	'CREAT'
+   0e7b   54            
+   0e7c   c5            	DB	'E'+80H
+   0e7d   42 0e         	DW	IDDOT-6
+   0e7f   11 06         CREAT	DW	DOCOL
+   0e81   d9 0d         	DW	DFIND
+   0e83   92 01         	DW	ZBRAN	; IF
+   0e85   10 00         	DW	CREA1-$
+   0e87   3c 05         	DW	DROP
+   0e89   3a 09         	DW	NFA
+   0e8b   48 0e         	DW	IDDOT
+   0e8d   56 01         	DW	LIT
+   0e8f   04 00         	DW	4
+   0e91   70 12         	DW	MESS
+   0e93   c1 08         	DW	SPACE	; ENDIF
+   0e95   03 08         CREA1	DW	HERE
+   0e97   56 05         	DW	DUP
+   0e99   a6 05         	DW	CAT
+   0e9b   25 07         	DW	WIDTH
+   0e9d   97 05         	DW	AT
+   0e9f   49 11         	DW	MIN
+   0ea1   e7 07         	DW	ONEP
+   0ea3   13 08         	DW	ALLOT
+   0ea5   56 05         	DW	DUP
+   0ea7   56 01         	DW	LIT
+   0ea9   a0 00         	DW	0A0H
+   0eab   89 05         	DW	TOGGL
+   0ead   03 08         	DW	HERE
+   0eaf   97 06         	DW	ONE
+   0eb1   47 08         	DW	SUBB
+   0eb3   56 01         	DW	LIT
+   0eb5   80 00         	DW	80H
+   0eb7   89 05         	DW	TOGGL
+   0eb9   0c 09         	DW	LATES
+   0ebb   1f 08         	DW	COMMA
+   0ebd   9d 07         	DW	CURR
+   0ebf   97 05         	DW	AT
+   0ec1   ce 05         	DW	STORE
+   0ec3   03 08         	DW	HERE
+   0ec5   f4 07         	DW	TWOP
+   0ec7   1f 08         	DW	COMMA
+   0ec9   47 04         	DW	SEMIS
+                        ;
+   0ecb   c9            	DB	0C9H	; [COMPILE]
+   0ecc   5b 43 4f 4d   	DB	'[COMPILE'
+   0ed0   50 49 4c 45   
+   0ed4   dd            	DB	']'+80H
+   0ed5   76 0e         	DW	CREAT-9
+   0ed7   11 06         BCOMP	DW	DOCOL
+   0ed9   d9 0d         	DW	DFIND
+   0edb   a3 04         	DW	ZEQU
+   0edd   8f 06         	DW	ZERO
+   0edf   78 09         	DW	QERR
+   0ee1   3c 05         	DW	DROP
+   0ee3   2c 09         	DW	CFA
+   0ee5   1f 08         	DW	COMMA
+   0ee7   47 04         	DW	SEMIS
+                        ;
+   0ee9   c7            	DB	0C7H	; LITERAL
+   0eea   4c 49 54 45   	DB	'LITERA'
+   0eee   52 41         
+   0ef0   cc            	DB	'L'+80H
+   0ef1   cb 0e         	DW	BCOMP-0CH
+   0ef3   11 06         LITER	DW	DOCOL
+   0ef5   a8 07         	DW	STATE
+   0ef7   97 05         	DW	AT
+   0ef9   92 01         	DW	ZBRAN	; IF
+   0efb   08 00         	DW	LITE1-$
+   0efd   0b 0a         	DW	COMP
+   0eff   56 01         	DW	LIT
+   0f01   1f 08         	DW	COMMA	; ENDIF
+   0f03   47 04         LITE1	DW	SEMIS
+                        ;
+   0f05   c8            	DB	0C8H	; DLITERAL
+   0f06   44 4c 49 54   	DB	'DLITERA'
+   0f0a   45 52 41      
+   0f0d   cc            	DB	'L'+80H
+   0f0e   e9 0e         	DW	LITER-0AH
+   0f10   11 06         DLITE	DW	DOCOL
+   0f12   a8 07         	DW	STATE
+   0f14   97 05         	DW	AT
+   0f16   92 01         	DW	ZBRAN	; IF
+   0f18   08 00         	DW	DLIT1-$
+   0f1a   49 05         	DW	SWAP
+   0f1c   f3 0e         	DW	LITER
+   0f1e   f3 0e         	DW	LITER	; ENDIF
+   0f20   47 04         DLIT1	DW	SEMIS
+                        ;
+   0f22   86            	DB	86H	; ?STACK
+   0f23   3f 53 54 41   	DB	'?STAC'
+   0f27   43            
+   0f28   cb            	DB	'K'+80H
+   0f29   05 0f         	DW	DLITE-0BH
+   0f2b   11 06         QSTAC	DW	DOCOL
+   0f2d   fb 03         	DW	SPAT
+   0f2f   07 07         	DW	SZERO
+   0f31   97 05         	DW	AT
+   0f33   49 05         	DW	SWAP
+   0f35   83 08         	DW	ULESS
+   0f37   97 06         	DW	ONE
+   0f39   78 09         	DW	QERR
+   0f3b   fb 03         	DW	SPAT
+   0f3d   03 08         	DW	HERE
+   0f3f   56 01         	DW	LIT
+   0f41   80 00         	DW	80H
+   0f43   c9 04         	DW	PLUS
+   0f45   83 08         	DW	ULESS
+   0f47   56 01         	DW	LIT
+   0f49   07 00         	DW	7
+   0f4b   78 09         	DW	QERR
+   0f4d   47 04         	DW	SEMIS
+                        ;
+   0f4f   89            	DB	89H	; INTERPRET
+   0f50   49 4e 54 45   	DB	'INTERPRE'
+   0f54   52 50 52 45   
+   0f58   d4            	DB	'T'+80H
+   0f59   22 0f         	DW	QSTAC-9
+   0f5b   11 06         INTER	DW	DOCOL
+   0f5d   d9 0d         INTE1	DW	DFIND	; BEGIN
+   0f5f   92 01         	DW	ZBRAN	; IF
+   0f61   1e 00         	DW	INTE2-$
+   0f63   a8 07         	DW	STATE
+   0f65   97 05         	DW	AT
+   0f67   61 08         	DW	LESS
+   0f69   92 01         	DW	ZBRAN	; IF
+   0f6b   0a 00         	DW	INTE3-$
+   0f6d   2c 09         	DW	CFA
+   0f6f   1f 08         	DW	COMMA
+   0f71   7a 01         	DW	BRAN	; ELSE
+   0f73   06 00         	DW	INTE4-$
+   0f75   2c 09         INTE3	DW	CFA
+   0f77   6b 01         	DW	EXEC	; ENDIF
+   0f79   2b 0f         INTE4	DW	QSTAC
+   0f7b   7a 01         	DW	BRAN	; ELSE
+   0f7d   1c 00         	DW	INTE5-$
+   0f7f   03 08         INTE2	DW	HERE
+   0f81   81 0d         	DW	NUMB
+   0f83   bb 07         	DW	DPL
+   0f85   97 05         	DW	AT
+   0f87   e7 07         	DW	ONEP
+   0f89   92 01         	DW	ZBRAN	; IF
+   0f8b   08 00         	DW	INTE6-$
+   0f8d   10 0f         	DW	DLITE
+   0f8f   7a 01         	DW	BRAN	; ELSE
+   0f91   06 00         	DW	INTE7-$
+   0f93   3c 05         INTE6	DW	DROP
+   0f95   f3 0e         	DW	LITER	; ENDIF
+   0f97   2b 0f         INTE7	DW	QSTAC	; ENDIF
+   0f99   7a 01         INTE5	DW	BRAN	; AGAIN
+   0f9b   c2 ff         	DW	INTE1-$
+                        ;
+   0f9d   89            	DB	89H	; IMMEDIATE
+   0f9e   49 4d 4d 45   	DB	'IMMEDIAT'
+   0fa2   44 49 41 54   
+   0fa6   c5            	DB	'E'+80H
+   0fa7   4f 0f         	DW	INTER-0CH
+   0fa9   11 06         IMMED	DW	DOCOL
+   0fab   0c 09         	DW	LATES
+   0fad   56 01         	DW	LIT
+   0faf   40 00         	DW	40H
+   0fb1   89 05         	DW	TOGGL
+   0fb3   47 04         	DW	SEMIS
+                        ;
+   0fb5   8a            	DB	8AH	; VOCABULARY
+   0fb6   56 4f 43 41   	DB	'VOCABULAR'
+   0fba   42 55 4c 41   
+   0fbe   52            
+   0fbf   d9            	DB	'Y'+80H
+   0fc0   9d 0f         	DW	IMMED-0CH
+   0fc2   11 06         VOCAB	DW	DOCOL
+   0fc4   b0 0a         	DW	BUILD
+   0fc6   56 01         	DW	LIT
+   0fc8   81 a0         	DW	0A081H
+   0fca   1f 08         	DW	COMMA
+   0fcc   9d 07         	DW	CURR
+   0fce   97 05         	DW	AT
+   0fd0   2c 09         	DW	CFA
+   0fd2   1f 08         	DW	COMMA
+   0fd4   03 08         	DW	HERE
+   0fd6   53 07         	DW	VOCL
+   0fd8   97 05         	DW	AT
+   0fda   1f 08         	DW	COMMA
+   0fdc   53 07         	DW	VOCL
+   0fde   ce 05         	DW	STORE
+   0fe0   c0 0a         	DW	DOES
+   0fe2   f4 07         DOVOC	DW	TWOP
+   0fe4   90 07         	DW	CONT
+   0fe6   ce 05         	DW	STORE
+   0fe8   47 04         	DW	SEMIS
+                        ;
+   0fea   c5            	DB	0C5H	; FORTH
+   0feb   46 4f 52 54   	DB	'FORT'
+   0fef   c8            	DB	'H'+80H
+   0ff0   b5 0f         	DW	VOCAB-0DH
+   0ff2   cc 0a         FORTH	DW	DODOE
+   0ff4   e2 0f         	DW	DOVOC
+   0ff6   81 a0         	DW	0A081H
+   0ff8   7d 1a         	DW	TASK-7	; COLD START VALUE ONLY
+                        ;			  CHANGED EACH TIME A DEF IS APPENDED
+                        ;			  TO THE FORTH VOCABULARY
+   0ffa   00 00         	DW	0	; END OF VOCABULARY LIST
+                        ;
+   0ffc   8b            	DB	8BH	; DEFINITIONS
+   0ffd   44 45 46 49   	DB	'DEFINITION'
+   1001   4e 49 54 49   
+   1005   4f 4e         
+   1007   d3            	DB	'S'+80H
+   1008   ea 0f         	DW	FORTH-8
+   100a   11 06         DEFIN	DW	DOCOL
+   100c   90 07         	DW	CONT
+   100e   97 05         	DW	AT
+   1010   9d 07         	DW	CURR
+   1012   ce 05         	DW	STORE
+   1014   47 04         	DW	SEMIS
+                        ;
+   1016   c1            	DB	0C1H	; (
+   1017   a8            	DB	'('+80H
+   1018   fc 0f         	DW	DEFIN-0EH
+   101a   11 06         PAREN	DW	DOCOL
+   101c   56 01         	DW	LIT
+   101e   29 00         	DW	29H
+   1020   e5 0c         	DW	WORD
+   1022   47 04         	DW	SEMIS
+                        ;
+   1024   84            	DB	84H	; QUIT
+   1025   51 55 49      	DB	'QUI'
+   1028   d4            	DB	'T'+80H
+   1029   16 10         	DW	PAREN-4
+   102b   11 06         QUIT	DW	DOCOL
+   102d   8f 06         	DW	ZERO
+   102f   5d 07         	DW	BLK
+   1031   ce 05         	DW	STORE
+   1033   21 0a         	DW	LBRAC
+   1035   2f 04         QUIT1	DW	RPSTO	; BEGIN
+   1037   10 03         	DW	CR
+   1039   23 0c         	DW	QUERY
+   103b   5b 0f         	DW	INTER
+   103d   a8 07         	DW	STATE
+   103f   97 05         	DW	AT
+   1041   a3 04         	DW	ZEQU
+   1043   92 01         	DW	ZBRAN	; IF
+   1045   07 00         	DW	QUIT2-$
+   1047   5b 0b         	DW	PDOTQ
+   1049   02            	DB	2
+   104a   4f 4b         	DB	'OK'	; ENDIF
+   104c   7a 01         QUIT2	DW	BRAN	; AGAIN
+   104e   e7 ff         	DW	QUIT1-$
+                        ;
+   1050   85            	DB	85H	; ABORT
+   1051   41 42 4f 52   	DB	'ABOR'
+   1055   d4            	DB	'T'+80H
+   1056   24 10         	DW	QUIT-7
+   1058   11 06         ABORT	DW	DOCOL
+   105a   0a 04         	DW	SPSTO
+   105c   6c 0a         	DW	DEC
+   105e   2b 0f         	DW	QSTAC
+   1060   10 03         	DW	CR
+   1062   5f 1a         	DW	DOTCPU
+   1064   5b 0b         	DW	PDOTQ
+   1066   0d            	DB	0DH
+   1067   66 69 67 2d   	DB	'fig-FORTH '
+   106b   46 4f 52 54   
+   106f   48 20         
+   1071   31 2e 31      	DB	FIGREL+30H,ADOT,FIGREV+30H
+   1074   f2 0f         	DW	FORTH
+   1076   0a 10         	DW	DEFIN
+   1078   2b 10         	DW	QUIT
+                        ;
+   107a   01 80 10      WRM	LXI	B,WRM1
+   107d   c3 45 01      	JMP	NEXT
+   1080   89 10         WRM1	DW	WARM
+                        ;
+   1082   84            	DB	84H	; WARM
+   1083   57 41 52      	DB	'WAR'
+   1086   cd            	DB	'M'+80H
+   1087   50 10         	DW	ABORT-8
+   1089   11 06         WARM	DW	DOCOL
+   108b   90 13         	DW	MTBUF
+   108d   58 10         	DW	ABORT
+                        ;
+   108f   01 99 10      CLD	LXI	B,CLD1
+   1092   2a 12 01      	LHLD	ORIG+12H
+   1095   f9            	SPHL
+   1096   c3 45 01      	JMP	NEXT
+   1099   a2 10         CLD1	DW	COLD
+                        ;
+   109b   84            	DB	84H	; COLD
+   109c   43 4f 4c      	DB	'COL'
+   109f   c4            	DB	'D'+80H
+   10a0   82 10         	DW	WARM-7
+   10a2   11 06         COLD	DW	DOCOL
+   10a4   90 13         	DW	MTBUF
+   10a6   8f 06 25 13   	DW	ZERO,DENSTY
+   10aa   ce 05         	DW	STORE
+   10ac   56 01 e0 3b   	DW	LIT,BUF1
+   10b0   f2 12 ce 05   	DW	USE,STORE
+   10b4   56 01 e0 3b   	DW	LIT,BUF1
+   10b8   fd 12 ce 05   	DW	PREV,STORE
+   10bc   a4 13         	DW	DRZER
+   10be   56 01 00 00   	DW	LIT,0
+   10c2   56 01 43 16   	DW	LIT,EPRINT
+   10c6   ce 05         	DW	STORE
+                        ;
+   10c8   56 01         	DW	LIT
+   10ca   12 01         	DW	ORIG+12H
+   10cc   56 01         	DW	LIT
+   10ce   26 01         	DW	UP
+   10d0   97 05         	DW	AT
+   10d2   56 01         	DW	LIT
+   10d4   06 00         	DW	6
+   10d6   c9 04         	DW	PLUS
+   10d8   56 01         	DW	LIT
+   10da   10 00         	DW	10H
+   10dc   1d 03         	DW	CMOVE
+   10de   56 01         	DW	LIT
+   10e0   0c 01         	DW	ORIG+0CH
+   10e2   97 05         	DW	AT
+   10e4   56 01         	DW	LIT
+   10e6   f8 0f         	DW	FORTH+6
+   10e8   ce 05         	DW	STORE
+   10ea   58 10         	DW	ABORT
+                        ;
+   10ec   84            	DB	84H	; S->D
+   10ed   53 2d 3e      	DB	'S->'
+   10f0   c4            	DB	'D'+80H
+   10f1   9b 10         	DW	COLD-7
+   10f3   f5 10         STOD	DW	$+2
+   10f5   d1            	POP	D
+   10f6   21 00 00      	LXI	H,0
+   10f9   7a            	MOV	A,D
+   10fa   e6 80         	ANI	80H
+   10fc   ca 00 11      	JZ	STOD1
+   10ff   2b            	DCX	H
+   1100   c3 43 01      STOD1	JMP	DPUSH
+                        ;
+   1103   82            	DB	82H	; +-
+   1104   2b            	DB	'+'
+   1105   ad            	DB	'-'+80H
+   1106   ec 10         	DW	STOD-7
+   1108   11 06         PM	DW	DOCOL
+   110a   b7 04         	DW	ZLESS
+   110c   92 01         	DW	ZBRAN	; IF
+   110e   04 00         	DW	PM1-$
+   1110   f9 04         	DW	MINUS	; ENDIF
+   1112   47 04         PM1	DW	SEMIS
+                        ;
+   1114   83            	DB	83H	; D+-
+   1115   44 2b         	DB	'D+'
+   1117   ad            	DB	'-'+80H
+   1118   03 11         	DW	PM-5
+   111a   11 06         DPM	DW	DOCOL
+   111c   b7 04         	DW	ZLESS
+   111e   92 01         	DW	ZBRAN	; IF
+   1120   04 00         	DW	DPM1-$
+   1122   0f 05         	DW	DMINU	; ENDIF
+   1124   47 04         DPM1	DW	SEMIS
+                        ;
+   1126   83            	DB	83H	; ABS
+   1127   41 42         	DB	'AB'
+   1129   d3            	DB	'S'+80H
+   112a   14 11         	DW	DPM-6
+   112c   11 06         ABS	DW	DOCOL
+   112e   56 05         	DW	DUP
+   1130   08 11         	DW	PM
+   1132   47 04         	DW	SEMIS
+                        ;
+   1134   84            	DB	84H	; DABS
+   1135   44 41 42      	DB	'DAB'
+   1138   d3            	DB	'S'+80H
+   1139   26 11         	DW	ABS-6
+   113b   11 06         DABS	DW	DOCOL
+   113d   56 05         	DW	DUP
+   113f   1a 11         	DW	DPM
+   1141   47 04         	DW	SEMIS
+                        ;
+   1143   83            	DB	83H	; MIN
+   1144   4d 49         	DB	'MI'
+   1146   ce            	DB	'N'+80H
+   1147   34 11         	DW	DABS-7
+   1149   11 06 64 05   MIN	DW	DOCOL,TDUP
+   114d   a3 08         	DW	GREAT
+   114f   92 01         	DW	ZBRAN	; IF
+   1151   04 00         	DW	MIN1-$
+   1153   49 05         	DW	SWAP	; ENDIF
+   1155   3c 05         MIN1	DW	DROP
+   1157   47 04         	DW	SEMIS
+                        ;
+   1159   83            	DB	83H	; MAX
+   115a   4d 41         	DB	'MA'
+   115c   d8            	DB	'X'+80H
+   115d   43 11         	DW	MIN-6
+   115f   11 06 64 05   MAX	DW	DOCOL,TDUP
+   1163   61 08         	DW	LESS
+   1165   92 01         	DW	ZBRAN	; IF
+   1167   04 00         	DW	MAX1-$
+   1169   49 05         	DW	SWAP	; ENDIF
+   116b   3c 05         MAX1	DW	DROP
+   116d   47 04         	DW	SEMIS
+                        ;
+   116f   82            	DB	82H	; M*
+   1170   4d            	DB	'M'
+   1171   aa            	DB	'*'+80H
+   1172   59 11         	DW	MAX-6
+   1174   11 06 64 05   MSTAR	DW	DOCOL,TDUP
+   1178   e8 03         	DW	XORR
+   117a   72 04         	DW	TOR
+   117c   2c 11         	DW	ABS
+   117e   49 05         	DW	SWAP
+   1180   2c 11         	DW	ABS
+   1182   3a 03         	DW	USTAR
+   1184   88 04         	DW	FROMR
+   1186   1a 11         	DW	DPM
+   1188   47 04         	DW	SEMIS
+                        ;
+   118a   82            	DB	82H	; M/
+   118b   4d            	DB	'M'
+   118c   af            	DB	'/'+80H
+   118d   6f 11         	DW	MSTAR-5
+   118f   11 06         MSLAS	DW	DOCOL
+   1191   2d 05         	DW	OVER
+   1193   72 04         	DW	TOR
+   1195   72 04         	DW	TOR
+   1197   3b 11         	DW	DABS
+   1199   9c 04         	DW	RR
+   119b   2c 11         	DW	ABS
+   119d   6f 03         	DW	USLAS
+   119f   88 04         	DW	FROMR
+   11a1   9c 04         	DW	RR
+   11a3   e8 03         	DW	XORR
+   11a5   08 11         	DW	PM
+   11a7   49 05         	DW	SWAP
+   11a9   88 04         	DW	FROMR
+   11ab   08 11         	DW	PM
+   11ad   49 05         	DW	SWAP
+   11af   47 04         	DW	SEMIS
+                        ;
+   11b1   81            	DB	81H	; *
+   11b2   aa            	DB	'*'+80H
+   11b3   8a 11         	DW	MSLAS-5
+   11b5   11 06         STAR	DW	DOCOL
+   11b7   74 11         	DW	MSTAR
+   11b9   3c 05         	DW	DROP
+   11bb   47 04         	DW	SEMIS
+                        ;
+   11bd   84            	DB	84H	; /MOD
+   11be   2f 4d 4f      	DB	'/MO'
+   11c1   c4            	DB	'D'+80H
+   11c2   b1 11         	DW	STAR-4
+   11c4   11 06         SLMOD	DW	DOCOL
+   11c6   72 04         	DW	TOR
+   11c8   f3 10         	DW	STOD
+   11ca   88 04         	DW	FROMR
+   11cc   8f 11         	DW	MSLAS
+   11ce   47 04         	DW	SEMIS
+                        ;
+   11d0   81            	DB	81H	; /
+   11d1   af            	DB	'/'+80H
+   11d2   bd 11         	DW	SLMOD-7
+   11d4   11 06         SLASH	DW	DOCOL
+   11d6   c4 11         	DW	SLMOD
+   11d8   49 05         	DW	SWAP
+   11da   3c 05         	DW	DROP
+   11dc   47 04         	DW	SEMIS
+                        ;
+   11de   83            	DB	83H	; MOD
+   11df   4d 4f         	DB	'MO'
+   11e1   c4            	DB	'D'+80H
+   11e2   d0 11         	DW	SLASH-4
+   11e4   11 06         MODD	DW	DOCOL
+   11e6   c4 11         	DW	SLMOD
+   11e8   3c 05         	DW	DROP
+   11ea   47 04         	DW	SEMIS
+                        ;
+   11ec   85            	DB	85H	; */MOD
+   11ed   2a 2f 4d 4f   	DB	'*/MO'
+   11f1   c4            	DB	'D'+80H
+   11f2   de 11         	DW	MODD-6
+   11f4   11 06         SSMOD	DW	DOCOL
+   11f6   72 04         	DW	TOR
+   11f8   74 11         	DW	MSTAR
+   11fa   88 04         	DW	FROMR
+   11fc   8f 11         	DW	MSLAS
+   11fe   47 04         	DW	SEMIS
+                        ;
+   1200   82            	DB	82H	; */
+   1201   2a            	DB	'*'
+   1202   af            	DB	'/'+80H
+   1203   ec 11         	DW	SSMOD-8
+   1205   11 06         SSLA	DW	DOCOL
+   1207   f4 11         	DW	SSMOD
+   1209   49 05         	DW	SWAP
+   120b   3c 05         	DW	DROP
+   120d   47 04         	DW	SEMIS
+                        ;
+   120f   85            	DB	85H	; M/MOD
+   1210   4d 2f 4d 4f   	DB	'M/MO'
+   1214   c4            	DB	'D'+80H
+   1215   00 12         	DW	SSLA-5
+   1217   11 06         MSMOD	DW	DOCOL
+   1219   72 04         	DW	TOR
+   121b   8f 06         	DW	ZERO
+   121d   9c 04         	DW	RR
+   121f   6f 03         	DW	USLAS
+   1221   88 04         	DW	FROMR
+   1223   49 05         	DW	SWAP
+   1225   72 04         	DW	TOR
+   1227   6f 03         	DW	USLAS
+   1229   88 04         	DW	FROMR
+   122b   47 04         	DW	SEMIS
+                        ;
+                        ;	BLOCK MOVED DOWN 2 PAGES
+                        ;
+                        ;
+   122d   86            	DB	86H	; (LINE)
+   122e   28 4c 49 4e   	DB	'(LINE'
+   1232   45            
+   1233   a9            	DB	')'+80H
+   1234   0f 12         	DW	MSMOD-8
+   1236   11 06         PLINE	DW	DOCOL
+   1238   72 04         	DW	TOR
+   123a   56 01         	DW	LIT
+   123c   40 00         	DW	40H
+   123e   de 06         	DW	BBUF
+   1240   f4 11         	DW	SSMOD
+   1242   88 04         	DW	FROMR
+   1244   ea 06         	DW	BSCR
+   1246   b5 11         	DW	STAR
+   1248   c9 04         	DW	PLUS
+   124a   21 14         	DW	BLOCK
+   124c   c9 04         	DW	PLUS
+   124e   56 01         	DW	LIT
+   1250   40 00         	DW	40H
+   1252   47 04         	DW	SEMIS
+                        ;
+   1254   85            	DB	85H	; .LINE
+   1255   2e 4c 49 4e   	DB	'.LIN'
+   1259   c5            	DB	'E'+80H
+   125a   2d 12         	DW	PLINE-9
+   125c   11 06         DLINE	DW	DOCOL
+   125e   36 12         	DW	PLINE
+   1260   28 0b         	DW	DTRAI
+   1262   fa 0a         	DW	TYPE
+   1264   47 04         	DW	SEMIS
+                        ;
+   1266   87            	DB	87H	; MESSAGE
+   1267   4d 45 53 53   	DB	'MESSAG'
+   126b   41 47         
+   126d   c5            	DB	'E'+80H
+   126e   54 12         	DW	DLINE-8
+   1270   11 06         MESS	DW	DOCOL
+   1272   32 07         	DW	WARN
+   1274   97 05         	DW	AT
+   1276   92 01         	DW	ZBRAN	; IF
+   1278   1e 00         	DW	MESS1-$
+   127a   d0 08         	DW	DDUP
+   127c   92 01         	DW	ZBRAN	; IF
+   127e   14 00         	DW	MESS2-$
+   1280   56 01         	DW	LIT
+   1282   04 00         	DW	4
+   1284   83 07         	DW	OFSET
+   1286   97 05         	DW	AT
+   1288   ea 06         	DW	BSCR
+   128a   d4 11         	DW	SLASH
+   128c   47 08         	DW	SUBB
+   128e   5c 12         	DW	DLINE
+   1290   c1 08         	DW	SPACE	; ENDIF
+   1292   7a 01         MESS2	DW	BRAN	; ELSE
+   1294   0d 00         	DW	MESS3-$
+   1296   5b 0b         MESS1	DW	PDOTQ
+   1298   06            	DB	6
+   1299   4d 53 47 20   	DB	'MSG # '
+   129d   23 20         
+   129f   1a 19         	DW	DOT	; ENDIF
+   12a1   47 04         MESS3	DW	SEMIS
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;------------------------------------------
+                        ;
+                        ;	8080 PORT FETCH AND STORE
+                        ;	( SELF MODIFYING CODE, NOT REENTRANT )
+                        ;
+   12a3   82            	DB	82H	; P@ "PORT @"
+   12a4   50            	DB	'P'
+   12a5   c0            	DB	'@'+80H
+   12a6   66 12         	DW	MESS-0AH
+   12a8   aa 12         PTAT:	DW	$+2
+   12aa   d1            	POP	D	;E <- PORT#
+   12ab   21 b0 12      	LXI	H,$+5
+   12ae   73            	MOV	M,E
+   12af   db 00         	IN	0	;( PORT# MODIFIED )
+   12b1   6f            	MOV	L,A	;L <- (PORT#)
+   12b2   26 00         	MVI	H,0
+   12b4   c3 44 01      	JMP	HPUSH
+                        ;
+   12b7   82            	DB	82H	; "PORT STORE"
+   12b8   50            	DB	'P'
+   12b9   a1            	DB	'!'+80H
+   12ba   a3 12         	DW	PTAT-5
+   12bc   be 12         PTSTO:	DW	$+2
+   12be   d1            	POP	D	;E <- PORT#
+   12bf   21 c6 12      	LXI	H,$+7
+   12c2   73            	MOV	M,E
+   12c3   e1            	POP	H	;H <- CDATA
+   12c4   7d            	MOV	A,L
+   12c5   d3 00         	OUT	0	;( PORT# MODIFIED )
+   12c7   c3 45 01      	JMP	NEXT
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;--------------------------------------------------
+                        ;	CP/M DISK INTERFACE
+                        ;
+                        ;	CP/M BIOS CALLS USED
+                        ;	( NOTE EQU'S ARE 3 LOWER THAN DOCUMENTED OFFSETS
+                        ;	  BECAUSE BASE ADDR IS BIOS+3 )
+                        ;
+   0027                 RITSEC	EQU	39
+   0024                 RDSEC	EQU	36
+   0021                 SETDMA	EQU	33
+   001e                 SETSEC	EQU	30
+   001b                 SETTRK	EQU	27
+   0018                 SETDSK	EQU	24
+                        ;
+                        ;	DOUBLE DENSITY 8" FLOPPY CAPACITIES
+   0034                 SPT2	EQU	52	; SECTORS PER TRACK
+   004d                 TRKS2	EQU	77	; NUMBER OF TRACKS
+   0fa4                 SPDRV2	EQU	SPT2*TRKS2	; SECTORS/DRIVE
+                        ;	SINGLE DENSITY 8" FLOPPY CAPACITIES
+   001a                 SPT1	EQU	26	; SECTORS/TRACK
+   004d                 TRKS1	EQU	77	; # TRACKS
+   07d2                 SPDRV1	EQU	SPT1*TRKS1	; SECTORS/DRIVE
+                        ;
+   0080                 BPS	EQU	128	; BYTES PER SECTOR
+   0002                 MXDRV	EQU	2	; MAX # DRIVES
+                        ;
+                        ;	FORTH VARIABLES AND CONSTANTS USED IN DISK INTERFACE
+                        ;
+   12ca   85            	DB	85H	; DRIVE ( CURRENT DRIVE # )
+   12cb   44 52 49 56   	DB	'DRIV'
+   12cf   c5            	DB	'E'+80H
+   12d0   b7 12         	DW	PTSTO-5
+   12d2   6d 06 00 00   DRIVE	DW	DOVAR,0
+                        ;
+   12d6   83            	DB	83H	; SEC	( SECTOR # )
+   12d7   53 45         	DB	'SE'
+   12d9   c3            	DB	'C'+80H
+   12da   ca 12         	DW	DRIVE-8
+   12dc   6d 06         SEC:	DW	DOVAR
+   12de   00 00         	DW	0
+                        ;
+   12e0   85            	DB	85H	; TRACK	( TRACK # )
+   12e1   54 52 41 43   	DB	'TRAC'
+   12e5   cb            	DB	'K'+80H
+   12e6   d6 12         	DW	SEC-6
+   12e8   6d 06 00 00   TRACK:	DW	DOVAR,0
+                        ;
+   12ec   83            	DB	83H	; USE	( ADDR OF NEXT BUFFER TO USE )
+   12ed   55 53         	DB	'US'
+   12ef   c5            	DB	'E'+80H
+   12f0   e0 12         	DW	TRACK-8
+   12f2   6d 06         USE:	DW	DOVAR
+   12f4   e0 3b         	DW	BUF1
+                        ;
+   12f6   84            	DB	84H	; PREV
+                        ;			( ADDR OF PREVIOUSLY USED BUFFER )
+   12f7   50 52 45      	DB	'PRE'
+   12fa   d6            	DB	'V'+80H
+   12fb   ec 12         	DW	USE-6
+   12fd   6d 06         PREV	DW	DOVAR
+   12ff   e0 3b         	DW	BUF1
+                        ;
+   1301   87            	DB	87H	; SEC/BLK ( # SECTORS/BLOCK )
+   1302   53 45 43 2f   	DB	'SEC/BL'
+   1306   42 4c         
+   1308   cb            	DB	'K'+80H
+   1309   f6 12         	DW	PREV-7
+   130b   53 06         SPBLK	DW	DOCON
+   130d   01 00         	DW	KBBUF/BPS
+                        ;
+   130f   85            	DB	85H	; #BUFF  ( NUMBER OF BUFFERS )
+   1310   23 42 55 46   	DB	'#BUF'
+   1314   c6            	DB	'F'+80H
+   1315   01 13         	DW	SPBLK-10
+   1317   53 06 08 00   NOBUF	DW	DOCON,NBUF
+                        ;
+   131b   87            	DB	87H	; DENSITY ( 0 = SINGLE , 1 = DOUBLE )
+   131c   44 45 4e 53   	DB	'DENSIT'
+   1320   49 54         
+   1322   d9            	DB	'Y'+80H
+   1323   0f 13         	DW	NOBUF-8
+   1325   6d 06         DENSTY	DW	DOVAR
+   1327   00 00         	DW	0
+                        ;
+   1329   8a            	DB	8AH	; DISK-ERROR  ( DISK ERROR STATUS )
+   132a   44 49 53 4b   	DB	'DISK-ERRO'
+   132e   2d 45 52 52   
+   1332   4f            
+   1333   d2            	DB	'R'+80H
+   1334   1b 13         	DW	DENSTY-10
+   1336   6d 06 00 00   DSKERR	DW	DOVAR,0
+                        ;
+                        ;	DISK INTERFACE HIGH-LEVEL ROUTINES
+                        ;
+   133a   84            	DB	84H	; +BUF	( ADVANCE BUFFER )
+   133b   2b 42 55      	DB	'+BU'
+   133e   c6            	DB	'F'+80H
+   133f   29 13         	DW	DSKERR-13
+   1341   11 06         PBUF	DW	DOCOL
+   1343   56 01 84 00   	DW	LIT,CO
+   1347   c9 04 56 05   	DW	PLUS,DUP
+   134b   d2 06 55 08   	DW	LIMIT,EQUAL
+   134f   92 01 08 00   	DW	ZBRAN,PBUF1-$
+   1353   3c 05 c6 06   	DW	DROP,FIRST
+   1357   56 05 fd 12   PBUF1:	DW	DUP,PREV
+   135b   97 05 47 08   	DW	AT,SUBB
+   135f   47 04         	DW	SEMIS
+                        ;
+   1361   86            	DB	86H	; UPDATE
+   1362   55 50 44 41   	DB	'UPDAT'
+   1366   54            
+   1367   c5            	DB	'E'+80H
+   1368   3a 13         	DW	PBUF-7
+   136a   11 06 fd 12   UPDAT	DW	DOCOL,PREV
+   136e   97 05 97 05   	DW	AT,AT
+   1372   56 01 00 80   	DW	LIT,8000H
+   1376   d5 03         	DW	ORR
+   1378   fd 12 97 05   	DW	PREV,AT
+   137c   ce 05 47 04   	DW	STORE,SEMIS
+                        ;
+   1380   8d            	DB	8DH	; EMPTY-BUFFERS
+   1381   45 4d 50 54   	DB	'EMPTY-BUFFER'
+   1385   59 2d 42 55   
+   1389   46 46 45 52   
+   138d   d3            	DB	'S'+80H
+   138e   61 13         	DW	UPDAT-9
+   1390   11 06 c6 06   MTBUF	DW	DOCOL,FIRST
+   1394   d2 06 2d 05   	DW	LIMIT,OVER
+   1398   47 08 9a 0c   	DW	SUBB,ERASEE
+   139c   47 04         	DW	SEMIS
+                        ;
+   139e   83            	DB	83H	; DR0
+   139f   44 52         	DB	'DR'
+   13a1   b0            	DB	'0'+80H
+   13a2   80 13         	DW	MTBUF-16
+   13a4   11 06 8f 06   DRZER	DW	DOCOL,ZERO
+   13a8   83 07 ce 05   	DW	OFSET,STORE
+   13ac   47 04         	DW	SEMIS
+                        ;
+   13ae   83            	DB	83H	; DR1
+   13af   44 52         	DB	'DR'
+   13b1   b1            	DB	'1'+80H
+   13b2   9e 13         	DW	DRZER-6
+   13b4   11 06         DRONE	DW	DOCOL
+   13b6   25 13 97 05   	DW	DENSTY,AT
+   13ba   92 01 0c 00   	DW	ZBRAN,DRON1-$
+   13be   56 01 a4 0f   	DW	LIT,SPDRV2
+   13c2   7a 01 08 00   	DW	BRAN,DRON2-$
+   13c6   56 01 d2 07   DRON1	DW	LIT,SPDRV1
+   13ca   83 07 ce 05   DRON2	DW	OFSET,STORE
+   13ce   47 04         	DW	SEMIS
+                        ;
+   13d0   86            	DB	86H	; BUFFER
+   13d1   42 55 46 46   	DB	'BUFFE'
+   13d5   45            
+   13d6   d2            	DB	'R'+80H
+   13d7   ae 13         	DW	DRONE-6
+   13d9   11 06 f2 12   BUFFE:	DW	DOCOL,USE
+   13dd   97 05 56 05   	DW	AT,DUP
+   13e1   72 04         	DW	TOR
+   13e3   41 13         BUFF1	DW	PBUF		; WON'T WORK IF SINGLE BUFFER
+   13e5   92 01 fe ff   	DW	ZBRAN,BUFF1-$
+   13e9   f2 12 ce 05   	DW	USE,STORE
+   13ed   9c 04 97 05   	DW	RR,AT
+   13f1   b7 04         	DW	ZLESS
+   13f3   92 01 16 00   	DW	ZBRAN,BUFF2-$
+   13f7   9c 04 f4 07   	DW	RR,TWOP
+   13fb   9c 04 97 05   	DW	RR,AT
+   13ff   56 01 ff 7f   	DW	LIT,7FFFH
+   1403   c3 03 8f 06   	DW	ANDD,ZERO
+   1407   88 15         	DW	RSLW
+   1409   9c 04 ce 05   BUFF2	DW	RR,STORE
+   140d   9c 04 fd 12   	DW	RR,PREV
+   1411   ce 05 88 04   	DW	STORE,FROMR
+   1415   f4 07 47 04   	DW	TWOP,SEMIS
+                        ;
+   1419   85            	DB	85H	; BLOCK
+   141a   42 4c 4f 43   	DB	'BLOC'
+   141e   cb            	DB	'K'+80H
+   141f   d0 13         	DW	BUFFE-9
+   1421   11 06 83 07   BLOCK	DW	DOCOL,OFSET
+   1425   97 05 c9 04   	DW	AT,PLUS
+   1429   72 04 fd 12   	DW	TOR,PREV
+   142d   97 05 56 05   	DW	AT,DUP
+   1431   97 05 9c 04   	DW	AT,RR
+   1435   47 08         	DW	SUBB
+   1437   56 05 c9 04   	DW	DUP,PLUS
+   143b   92 01 36 00   	DW	ZBRAN,BLOC1-$
+   143f   41 13 a3 04   BLOC2	DW	PBUF,ZEQU
+   1443   92 01 16 00   	DW	ZBRAN,BLOC3-$
+   1447   3c 05 9c 04   	DW	DROP,RR
+   144b   d9 13 56 05   	DW	BUFFE,DUP
+   144f   9c 04 97 06   	DW	RR,ONE
+   1453   88 15         	DW	RSLW
+   1455   9f 06 47 08   	DW	TWO,SUBB
+   1459   56 05 97 05   BLOC3	DW	DUP,AT
+   145d   9c 04 47 08   	DW	RR,SUBB
+   1461   56 05 c9 04   	DW	DUP,PLUS
+   1465   a3 04         	DW	ZEQU
+   1467   92 01 d8 ff   	DW	ZBRAN,BLOC2-$
+   146b   56 05 fd 12   	DW	DUP,PREV
+   146f   ce 05         	DW	STORE
+   1471   88 04 3c 05   BLOC1	DW	FROMR,DROP
+   1475   f4 07 47 04   	DW	TWOP,SEMIS
+                        ;
+                        ;
+                        ;	CP/M INTERFACE ROUTINES
+                        ;
+                        ;		SERVICE REQUEST
+                        ;
+   1479   2a 01 00      IOS	LHLD	1	; (HL) <- BIOS TABLE ADDR+3
+   147c   19            	DAD	D	; + SERVICE REQUEST OFFSET
+   147d   e9            	PCHL		; EXECUTE REQUEST
+                        ;	RET FUNCTION PROVIDED BY CP/M
+                        ;
+   147e   86            	DB	86H	; SET-IO
+                        ;			( ASSIGN SECTOR, TRACK FOR BDOS )
+   147f   53 45 54 2d   	DB	'SET-I'
+   1483   49            
+   1484   cf            	DB	'O'+80H
+   1485   19 14         	DW	BLOCK-8
+   1487   89 14         SETIO:	DW	$+2
+   1489   c5            	PUSH	B	; SAVE (IP)
+   148a   2a f4 12      	LHLD	USE+2	; (BC) <- ADDR BUFFER
+   148d   44            	MOV	B,H
+   148e   4d            	MOV	C,L
+   148f   11 21 00      	LXI	D,SETDMA ; SEND BUFFER ADDR TO CP/M
+   1492   cd 79 14      	CALL	IOS
+                        ;
+   1495   2a de 12      	LHLD	SEC+2	; (BC) <- (SEC) = SECTOR #
+   1498   4d            	MOV	C,L
+   1499   11 1e 00      	LXI	D,SETSEC	; SEND SECTOR # TO CP/M
+   149c   cd 79 14      	CALL	IOS
+                        ;
+   149f   2a ea 12      	LHLD	TRACK+2	; (BC) <- (TRACK) = TRACK #
+   14a2   44            	MOV	B,H
+   14a3   4d            	MOV	C,L
+   14a4   11 1b 00      	LXI	D,SETTRK
+   14a7   cd 79 14      	CALL	IOS
+                        ;
+   14aa   c1            	POP	B	; RESTORE (IP)
+   14ab   c3 45 01      	JMP	NEXT
+                        ;
+   14ae   89            	DB	89H	; SET-DRIVE
+   14af   53 45 54 2d   	DB	'SET-DRIV'
+   14b3   44 52 49 56   
+   14b7   c5            	DB	'E'+80H
+   14b8   7e 14         	DW	SETIO-9
+   14ba   bc 14         SETDRV:	DW	$+2
+   14bc   c5            	PUSH	B	; SAVE (IP)
+   14bd   3a d4 12      	LDA	DRIVE+2	; (C) <- (DRIVE) = DRIVE #
+   14c0   4f            	MOV	C,A
+   14c1   11 18 00      	LXI	D,SETDSK	; SEND DRIVE # TO CP/M
+   14c4   cd 79 14      	CALL	IOS
+   14c7   c1            	POP	B	; RESTORE (IP)
+   14c8   c3 45 01      	JMP	NEXT
+                        ;
+                        ;	T&SCALC		( CALCULATES DRIVE#, TRACK#, & SECTOR# )
+                        ;	STACK INPUT: SECTOR-DISPLACEMENT = BLK# * SEC/BLK
+                        ;	OUTPUT: VARIABLES DRIVE, TRACK, & SEC
+                        ;
+   14cb   87            	DB	87H	; T&SCALC
+   14cc   54 26 53 43   	DB	'T&SCAL'
+   14d0   41 4c         
+   14d2   c3            	DB	'C'+80H
+   14d3   ae 14         	DW	SETDRV-12
+   14d5   11 06 25 13   TSCALC:	DW	DOCOL,DENSTY
+   14d9   97 05         	DW	AT
+   14db   92 01 3a 00   	DW	ZBRAN,TSCALS-$
+   14df   56 01 a4 0f   	DW	LIT,SPDRV2
+   14e3   c4 11         	DW	SLMOD
+   14e5   56 01 02 00   	DW	LIT,MXDRV
+   14e9   49 11         	DW	MIN
+   14eb   56 05 d2 12   	DW	DUP,DRIVE
+   14ef   97 05 55 08   	DW	AT,EQUAL
+   14f3   92 01 0a 00   	DW	ZBRAN,TSCAL1-$
+   14f7   3c 05         	DW	DROP
+   14f9   7a 01 0a 00   	DW	BRAN,TSCAL2-$
+   14fd   d2 12 ce 05   TSCAL1	DW	DRIVE,STORE
+   1501   ba 14         	DW	SETDRV
+   1503   56 01 34 00   TSCAL2	DW	LIT,SPT2
+   1507   c4 11 e8 12   	DW	SLMOD,TRACK
+   150b   ce 05 e7 07   	DW	STORE,ONEP
+   150f   dc 12 ce 05   	DW	SEC,STORE
+   1513   47 04         	DW	SEMIS
+                        ;	SINGLE DENSITY
+   1515   56 01 d2 07   TSCALS	DW	LIT,SPDRV1
+   1519   c4 11         	DW	SLMOD
+   151b   56 01 02 00   	DW	LIT,MXDRV
+                        
+   151f   49 11         	DW	MIN
+   1521   56 05 d2 12   	DW	DUP,DRIVE
+   1525   97 05 55 08   	DW	AT,EQUAL
+   1529   92 01 0a 00   	DW	ZBRAN,TSCAL3-$
+   152d   3c 05         	DW	DROP
+   152f   7a 01 0a 00   	DW	BRAN,TSCAL4-$
+   1533   d2 12 ce 05   TSCAL3	DW	DRIVE,STORE
+   1537   ba 14         	DW	SETDRV
+   1539   56 01 1a 00   TSCAL4	DW	LIT,SPT1
+   153d   c4 11 e8 12   	DW	SLMOD,TRACK
+   1541   ce 05 e7 07   	DW	STORE,ONEP
+   1545   dc 12 ce 05   	DW	SEC,STORE
+   1549   47 04         	DW	SEMIS
+                        ;
+                        ;	SEC-READ
+                        ;	( READ A SECTOR SETUP BY 'SET-DRIVE' & 'SETIO' )
+                        ;
+   154b   88            	DB	88H	; SEC-READ
+   154c   53 45 43 2d   	DB	'SEC-REA'
+   1550   52 45 41      
+   1553   c4            	DB	'D'+80H
+   1554   cb 14         	DW	TSCALC-10
+   1556   58 15         SECRD	DW	$+2
+   1558   c5            	PUSH	B	; SAVE (IP)
+   1559   11 24 00      	LXI	D,RDSEC	; ASK CP/M TO READ SECTOR
+   155c   cd 79 14      	CALL	IOS
+   155f   32 38 13      	STA	DSKERR+2	; (DSKERR) <- ERROR STATUS
+   1562   c1            	POP	B	; RESTORE (IP)
+   1563   c3 45 01      	JMP	NEXT
+                        ;
+                        ;	SEC-WRITE
+                        ;	( WRITE A SECTOR SETUP BY 'SET-DRIVE' & 'SETIO' )
+                        ;
+   1566   89            	DB	89H	; SEC-WRITE
+   1567   53 45 43 2d   	DB	'SEC-WRIT'
+   156b   57 52 49 54   
+   156f   c5            	DB	'E'+80H
+   1570   4b 15         	DW	SECRD-11
+   1572   74 15         SECWT	DW	$+2
+   1574   c5            	PUSH	B	; SAVE (IP)
+   1575   11 27 00      	LXI	D,RITSEC	; ASK CP/M TO WRITE SECTOR
+   1578   cd 79 14      	CALL	IOS
+   157b   32 38 13      	STA	DSKERR+2	; (DSKERR) <- ERROR STATUS
+   157e   c1            	POP	B	; RESTORE (IP)
+   157f   c3 45 01      	JMP	NEXT
+                        ;
+   1582   83            	DB	83H	; R/W	( FORTH DISK PRIMATIVE )
+   1583   52 2f         	DB	'R/'
+   1585   d7            	DB	'W'+80H
+   1586   66 15         	DW	SECWT-12
+   1588   11 06         RSLW	DW	DOCOL
+   158a   f2 12 97 05   	DW	USE,AT
+   158e   72 04         	DW	TOR
+   1590   49 05 0b 13   	DW	SWAP,SPBLK
+   1594   b5 11 b1 08   	DW	STAR,ROT
+   1598   f2 12 ce 05   	DW	USE,STORE
+   159c   0b 13 8f 06   	DW	SPBLK,ZERO
+   15a0   ef 01         	DW	XDO
+   15a2   2d 05 2d 05   RSLW1	DW	OVER,OVER
+   15a6   d5 14 87 14   	DW	TSCALC,SETIO
+   15aa   92 01 0a 00   	DW	ZBRAN,RSLW2-$
+   15ae   56 15         	DW	SECRD
+   15b0   7a 01 06 00   	DW	BRAN,RSLW3-$
+   15b4   72 15         RSLW2	DW	SECWT
+   15b6   e7 07         RSLW3	DW	ONEP
+   15b8   56 01 80 00   	DW	LIT,80H
+   15bc   f2 12 72 05   	DW	USE,PSTOR
+   15c0   a8 01 e2 ff   	DW	XLOOP,RSLW1-$
+   15c4   3c 05 3c 05   	DW	DROP,DROP
+   15c8   88 04 f2 12   	DW	FROMR,USE
+   15cc   ce 05 47 04   	DW	STORE,SEMIS
+                        ;
+                        ;--------------------------------------------------------
+                        ;
+                        ;	ALTERNATIVE R/W FOR NO DISK INTERFACE
+                        ;
+                        ;RSLW	DW	DOCOL,DROP,DROP,DROP,SEMIS
+                        ;
+                        ;--------------------------------------------------------
+                        ;
+   15d0   85            	DB	85H	; FLUSH
+   15d1   46 4c 55 53   	DB	'FLUS'
+   15d5   c8            	DB	'H'+80H
+   15d6   82 15         	DW	RSLW-6
+   15d8   11 06         FLUSH	DW	DOCOL
+   15da   17 13 e7 07   	DW	NOBUF,ONEP
+   15de   8f 06 ef 01   	DW	ZERO,XDO
+   15e2   8f 06 d9 13   FLUS1	DW	ZERO,BUFFE
+   15e6   3c 05         	DW	DROP
+   15e8   a8 01 fa ff   	DW	XLOOP,FLUS1-$
+   15ec   47 04         	DW	SEMIS
+                        ;
+   15ee   84            	DB	84H	; LOAD
+   15ef   4c 4f 41      	DB	'LOA'
+   15f2   c4            	DB	'D'+80H
+   15f3   d0 15         	DW	FLUSH-8
+   15f5   11 06 5d 07   LOAD	DW	DOCOL,BLK
+   15f9   97 05 72 04   	DW	AT,TOR
+   15fd   65 07 97 05   	DW	INN,AT
+   1601   72 04 8f 06   	DW	TOR,ZERO
+   1605   65 07 ce 05   	DW	INN,STORE
+   1609   ea 06 b5 11   	DW	BSCR,STAR
+   160d   5d 07 ce 05   	DW	BLK,STORE	; BLK <- SCR * B/SCR
+   1611   5b 0f         	DW	INTER		; INTERPRET FROM OTHER SCREEN
+   1613   88 04 65 07   	DW	FROMR,INN
+   1617   ce 05         	DW	STORE
+   1619   88 04 5d 07   	DW	FROMR,BLK
+   161d   ce 05         	DW	STORE
+   161f   47 04         	DW	SEMIS
+                        ;
+   1621   c3            	DB	0C3H	; -->
+   1622   2d 2d         	DB	'--'
+   1624   be            	DB	'>'+80H
+   1625   ee 15         	DW	LOAD-7
+   1627   11 06         ARROW	DW	DOCOL
+   1629   f1 09         	DW	QLOAD
+   162b   8f 06         	DW	ZERO
+   162d   65 07         	DW	INN
+   162f   ce 05         	DW	STORE
+   1631   ea 06         	DW	BSCR
+   1633   5d 07         	DW	BLK
+   1635   97 05         	DW	AT
+   1637   2d 05         	DW	OVER
+   1639   e4 11         	DW	MODD
+   163b   47 08         	DW	SUBB
+   163d   5d 07         	DW	BLK
+   163f   72 05         	DW	PSTOR
+   1641   47 04         	DW	SEMIS
+                        ;
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;-------------------------------------------------
+                        ;
+                        ;	CP/M CONSOLE & PRINTER INTERFACE
+                        ;
+                        ;	CP/M BIOS CALLS USED
+                        ;	( NOTE: BELOW OFFSETS ARE 3 LOWER THAN CP/M
+                        ;	  DOCUMENTATION SINCE BASE ADDR = BIOS+3 )
+                        ;
+   0003                 KCSTAT	EQU	3	; CONSOLE STATUS
+   0006                 KCIN	EQU	6	; CONSOLE INPUT
+   0009                 KCOUT	EQU	9	; CONSOLE OUTPUT
+   000c                 KPOUT	EQU	0CH	; PRINTER OUTPUT
+                        ;
+   1643   00 00         EPRINT	DW	0	; ENABLE PRINTER VARIABLE
+                        ;			; 0 = DISABLED, 1 = ENABLED
+                        ;
+                        ;	BELOW BIOS CALLS USE 'IOS' IN DISK INTERFACE
+                        ;
+   1645   c5            CSTAT	PUSH	B	; CONSOLE STATUS
+   1646   11 03 00      	LXI	D,KCSTAT  ; CHECK IF ANY CHR HAS BEEN TYPED
+   1649   cd 79 14      	CALL	IOS
+   164c   c1            	POP	B	; IF CHR TYPED THEN (A) <- 0FFH
+   164d   c9            	RET		; ELSE (A) <- 0
+                        ;			; CHR IGNORED
+                        ;
+   164e   c5            CIN	PUSH	B	; CONSOLE INPUT
+   164f   11 06 00      	LXI	D,KCIN	; WAIT FOR CHR TO BE TYPED
+   1652   cd 79 14      	CALL	IOS	; (A) <- CHR, (MSB) <- 0
+   1655   c1            	POP	B
+   1656   c9            	RET
+                        ;
+   1657   e5            COUT	PUSH	H	; CONSOLE OUTPUT
+   1658   11 09 00      	LXI	D,KCOUT	; WAIT UNTIL READY
+   165b   cd 79 14      	CALL	IOS	; THEN OUTPUT (C)
+   165e   e1            	POP	H
+   165f   c9            	RET
+                        ;
+   1660   11 0c 00      POUT	LXI	D,KPOUT	; PRINTER OUTPUT
+   1663   cd 79 14      	CALL	IOS	; WAIT UNTIL READY
+   1666   c9            	RET		; THEN OUTPUT (C)
+                        ;
+   1667   cd 57 16      CPOUT	CALL	COUT	; OUTPUT (C) TO CONSOLE
+   166a   eb            	XCHG
+   166b   21 43 16      	LXI	H,EPRINT
+   166e   7e            	MOV	A,M	; IF (EPRINT) <> 0
+   166f   b7            	ORA	A
+   1670   ca 77 16      	JZ	CPOU1
+   1673   4b            	MOV	C,E	; THEN OUTPUT (C) TO PRINTER
+   1674   cd 60 16      	CALL	POUT
+   1677   c9            CPOU1	RET
+                        ;
+                        ;	FORTH TO CP/M SERIAL IO INTERFACE
+                        ;
+   1678   cd 45 16      PQTER	CALL	CSTAT	; IF CHR TYPED
+   167b   21 00 00      	LXI	H,0
+   167e   b7            	ORA	A
+   167f   ca 83 16      	JZ	PQTE1
+   1682   2c            	INR	L	; THEN (S1) <- TRUE
+   1683   c3 44 01      PQTE1	JMP	HPUSH	; ELSE (S1) <- FALSE
+                        ;
+   1686   cd 4e 16      PKEY	CALL	CIN	; READ CHR FROM CONSOLE
+   1689   fe 10         	CPI	DLE	; IF CHR = (^P)
+   168b   5f            	MOV	E,A
+   168c   c2 98 16      	JNZ	PKEY1
+   168f   21 43 16      	LXI	H,EPRINT  ; THEN TOGGLE (EPRINT)LSB
+   1692   1e 20         	MVI	E,ABL	; CHR <- BLANK
+   1694   7e            	MOV	A,M
+   1695   ee 01         	XRI	1
+   1697   77            	MOV	M,A
+   1698   6b            PKEY1	MOV	L,E
+   1699   26 00         	MVI	H,0
+   169b   c3 44 01      	JMP	HPUSH	; (S1)LB <- CHR
+                        ;
+   169e   a0 16         PEMIT	DW	$+2	; (EMIT)	ORPHAN
+   16a0   e1            	POP	H	; (L) <- (S1)LB = CHR
+   16a1   c5            	PUSH	B	; SAVE (IP)
+   16a2   4d            	MOV	C,L
+   16a3   cd 67 16      	CALL	CPOUT	; OUTPUT CHR TO CONSOLE
+                        ;			; & MAYBE PRINTER
+   16a6   c1            	POP	B	; RESTORE (IP)
+   16a7   c3 45 01      	JMP	NEXT
+                        ;
+   16aa   c5            PCR	PUSH	B	; SAVE (IP)
+   16ab   0e 0d         	MVI	C,ACR	; OUTPUT (CR) TO CONSOLE
+   16ad   69            	MOV	L,C
+   16ae   cd 67 16      	CALL	CPOUT	; & MAYBE TO PRINTER
+   16b1   0e 0a         	MVI	C,LF	; OUTPUT (LF) TO CONSOLE
+   16b3   69            	MOV	L,C
+   16b4   cd 67 16      	CALL	CPOUT	; & MAYBE TO PRINTER
+   16b7   c1            	POP	B	; RESTORE (IP)
+   16b8   c3 45 01      	JMP	NEXT
+                        ;
+                        ;----------------------------------------------------
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;
+   16bb   c1            	DB	0C1H	; '	( TICK )
+   16bc   a7            	DB	0A7H
+   16bd   21 16         	DW	ARROW-6
+   16bf   11 06         TICK	DW	DOCOL
+   16c1   d9 0d         	DW	DFIND
+   16c3   a3 04         	DW	ZEQU
+   16c5   8f 06         	DW	ZERO
+   16c7   78 09         	DW	QERR
+   16c9   3c 05         	DW	DROP
+   16cb   f3 0e         	DW	LITER
+   16cd   47 04         	DW	SEMIS
+                        ;
+   16cf   86            	DB	86H	; FORGET
+   16d0   46 4f 52 47   	DB	'FORGE'
+   16d4   45            
+   16d5   d4            	DB	'T'+80H
+   16d6   bb 16         	DW	TICK-4
+   16d8   11 06         FORG	DW	DOCOL
+   16da   9d 07         	DW	CURR
+   16dc   97 05         	DW	AT
+   16de   90 07         	DW	CONT
+   16e0   97 05         	DW	AT
+   16e2   47 08         	DW	SUBB
+   16e4   56 01         	DW	LIT
+   16e6   18 00         	DW	18H
+   16e8   78 09         	DW	QERR
+   16ea   bf 16         	DW	TICK
+   16ec   56 05         	DW	DUP
+   16ee   3d 07         	DW	FENCE
+   16f0   97 05         	DW	AT
+   16f2   61 08         	DW	LESS
+   16f4   56 01         	DW	LIT
+   16f6   15 00         	DW	15H
+   16f8   78 09         	DW	QERR
+   16fa   56 05         	DW	DUP
+   16fc   3a 09         	DW	NFA
+   16fe   45 07         	DW	DP
+   1700   ce 05         	DW	STORE
+   1702   1c 09         	DW	LFA
+   1704   97 05         	DW	AT
+   1706   90 07         	DW	CONT
+   1708   97 05         	DW	AT
+   170a   ce 05         	DW	STORE
+   170c   47 04         	DW	SEMIS
+                        ;
+   170e   84            	DB	84H	; BACK
+   170f   42 41 43      	DB	'BAC'
+   1712   cb            	DB	'K'+80H
+   1713   cf 16         	DW	FORG-9
+   1715   11 06         BACK	DW	DOCOL
+   1717   03 08         	DW	HERE
+   1719   47 08         	DW	SUBB
+   171b   1f 08         	DW	COMMA
+   171d   47 04         	DW	SEMIS
+                        ;
+   171f   c5            	DB	0C5H	; BEGIN
+   1720   42 45 47 49   	DB	'BEGI'
+   1724   ce            	DB	'N'+80H
+   1725   0e 17         	DW	BACK-7
+   1727   11 06         BEGIN	DW	DOCOL
+   1729   92 09         	DW	QCOMP
+   172b   03 08         	DW	HERE
+   172d   97 06         	DW	ONE
+   172f   47 04         	DW	SEMIS
+                        ;
+   1731   c5            	DB	0C5H	; ENDIF
+   1732   45 4e 44 49   	DB	'ENDI'
+   1736   c6            	DB	'F'+80H
+   1737   1f 17         	DW	BEGIN-8
+   1739   11 06         ENDIFF	DW	DOCOL
+   173b   92 09         	DW	QCOMP
+   173d   9f 06         	DW	TWO
+   173f   c1 09         	DW	QPAIR
+   1741   03 08         	DW	HERE
+   1743   2d 05         	DW	OVER
+   1745   47 08         	DW	SUBB
+   1747   49 05         	DW	SWAP
+   1749   ce 05         	DW	STORE
+   174b   47 04         	DW	SEMIS
+                        ;
+   174d   c4            	DB	0C4H	; THEN
+   174e   54 48 45      	DB	'THE'
+   1751   ce            	DB	'N'+80H
+   1752   31 17         	DW	ENDIFF-8
+   1754   11 06         THEN	DW	DOCOL
+   1756   39 17         	DW	ENDIFF
+   1758   47 04         	DW	SEMIS
+                        ;
+   175a   c2            	DB	0C2H	; DO
+   175b   44            	DB	'D'
+   175c   cf            	DB	'O'+80H
+   175d   4d 17         	DW	THEN-7
+   175f   11 06         DO	DW	DOCOL
+   1761   0b 0a         	DW	COMP
+   1763   ef 01         	DW	XDO
+   1765   03 08         	DW	HERE
+   1767   a7 06         	DW	THREE
+   1769   47 04         	DW	SEMIS
+                        ;
+   176b   c4            	DB	0C4H	; LOOP
+   176c   4c 4f 4f      	DB	'LOO'
+   176f   d0            	DB	'P'+80H
+   1770   5a 17         	DW	DO-5
+   1772   11 06         LOOP	DW	DOCOL
+   1774   a7 06         	DW	THREE
+   1776   c1 09         	DW	QPAIR
+   1778   0b 0a         	DW	COMP
+   177a   a8 01         	DW	XLOOP
+   177c   15 17         	DW	BACK
+   177e   47 04         	DW	SEMIS
+                        ;
+   1780   c5            	DB	0C5H	; +LOOP
+   1781   2b 4c 4f 4f   	DB	'+LOO'
+   1785   d0            	DB	'P'+80H
+   1786   6b 17         	DW	LOOP-7
+   1788   11 06         PLOOP	DW	DOCOL
+   178a   a7 06         	DW	THREE
+   178c   c1 09         	DW	QPAIR
+   178e   0b 0a         	DW	COMP
+   1790   e2 01         	DW	XPLOO
+   1792   15 17         	DW	BACK
+   1794   47 04         	DW	SEMIS
+                        ;
+   1796   c5            	DB	0C5H	; UNTIL
+   1797   55 4e 54 49   	DB	'UNTI'
+   179b   cc            	DB	'L'+80H
+   179c   80 17         	DW	PLOOP-8
+   179e   11 06         UNTIL	DW	DOCOL
+   17a0   97 06         	DW	ONE
+   17a2   c1 09         	DW	QPAIR
+   17a4   0b 0a         	DW	COMP
+   17a6   92 01         	DW	ZBRAN
+   17a8   15 17         	DW	BACK
+   17aa   47 04         	DW	SEMIS
+                        ;
+   17ac   c3            	DB	0C3H	; END
+   17ad   45 4e         	DB	'EN'
+   17af   c4            	DB	'D'+80H
+   17b0   96 17         	DW	UNTIL-8
+   17b2   11 06         ENDD	DW	DOCOL
+   17b4   9e 17         	DW	UNTIL
+   17b6   47 04         	DW	SEMIS
+                        ;
+   17b8   c5            	DB	0C5H	; AGAIN
+   17b9   41 47 41 49   	DB	'AGAI'
+   17bd   ce            	DB	'N'+80H
+   17be   ac 17         	DW	ENDD-6
+   17c0   11 06         AGAIN	DW	DOCOL
+   17c2   97 06         	DW	ONE
+   17c4   c1 09         	DW	QPAIR
+   17c6   0b 0a         	DW	COMP
+   17c8   7a 01         	DW	BRAN
+   17ca   15 17         	DW	BACK
+   17cc   47 04         	DW	SEMIS
+                        ;
+   17ce   c6            	DB	0C6H	; REPEAT
+   17cf   52 45 50 45   	DB	'REPEA'
+   17d3   41            
+   17d4   d4            	DB	'T'+80H
+   17d5   b8 17         	DW	AGAIN-8
+   17d7   11 06         REPEA	DW	DOCOL
+   17d9   72 04         	DW	TOR
+   17db   72 04         	DW	TOR
+   17dd   c0 17         	DW	AGAIN
+   17df   88 04         	DW	FROMR
+   17e1   88 04         	DW	FROMR
+   17e3   9f 06         	DW	TWO
+   17e5   47 08         	DW	SUBB
+   17e7   39 17         	DW	ENDIFF
+   17e9   47 04         	DW	SEMIS
+                        ;
+   17eb   c2            	DB	0C2H	; IF
+   17ec   49            	DB	'I'
+   17ed   c6            	DB	'F'+80H
+   17ee   ce 17         	DW	REPEA-9
+   17f0   11 06         IFF	DW	DOCOL
+   17f2   0b 0a         	DW	COMP
+   17f4   92 01         	DW	ZBRAN
+   17f6   03 08         	DW	HERE
+   17f8   8f 06         	DW	ZERO
+   17fa   1f 08         	DW	COMMA
+   17fc   9f 06         	DW	TWO
+   17fe   47 04         	DW	SEMIS
+                        ;
+   1800   c4            	DB	0C4H	; ELSE
+   1801   45 4c 53      	DB	'ELS'
+   1804   c5            	DB	'E'+80H
+   1805   eb 17         	DW	IFF-5
+   1807   11 06         ELSEE	DW	DOCOL
+   1809   9f 06         	DW	TWO
+   180b   c1 09         	DW	QPAIR
+   180d   0b 0a         	DW	COMP
+   180f   7a 01         	DW	BRAN
+   1811   03 08         	DW	HERE
+   1813   8f 06         	DW	ZERO
+   1815   1f 08         	DW	COMMA
+   1817   49 05         	DW	SWAP
+   1819   9f 06         	DW	TWO
+   181b   39 17         	DW	ENDIFF
+   181d   9f 06         	DW	TWO
+   181f   47 04         	DW	SEMIS
+                        ;
+   1821   c5            	DB	0C5H	; WHILE
+   1822   57 48 49 4c   	DB	'WHIL'
+   1826   c5            	DB	'E'+80H
+   1827   00 18         	DW	ELSEE-7
+   1829   11 06         WHILE	DW	DOCOL
+   182b   f0 17         	DW	IFF
+   182d   f4 07         	DW	TWOP
+   182f   47 04         	DW	SEMIS
+                        ;
+   1831   86            	DB	86H	; SPACES
+   1832   53 50 41 43   	DB	'SPACE'
+   1836   45            
+   1837   d3            	DB	'S'+80H
+   1838   21 18         	DW	WHILE-8
+   183a   11 06         SPACS	DW	DOCOL
+   183c   8f 06         	DW	ZERO
+   183e   5f 11         	DW	MAX
+   1840   d0 08         	DW	DDUP
+   1842   92 01         	DW	ZBRAN	; IF
+   1844   0c 00         	DW	SPAX1-$
+   1846   8f 06         	DW	ZERO
+   1848   ef 01         	DW	XDO	; DO
+   184a   c1 08         SPAX2	DW	SPACE
+   184c   a8 01         	DW	XLOOP	; LOOP	ENDIF
+   184e   fc ff         	DW	SPAX2-$
+   1850   47 04         SPAX1	DW	SEMIS
+                        ;
+   1852   82            	DB	82H	; <#
+   1853   3c            	DB	'<'
+   1854   a3            	DB	'#'+80H
+   1855   31 18         	DW	SPACS-9
+   1857   11 06         BDIGS	DW	DOCOL
+   1859   d2 0c         	DW	PAD
+   185b   de 07         	DW	HLD
+   185d   ce 05         	DW	STORE
+   185f   47 04         	DW	SEMIS
+                        ;
+   1861   82            	DB	82H	; #>
+   1862   23            	DB	'#'
+   1863   be            	DB	'>'+80H
+   1864   52 18         	DW	BDIGS-5
+   1866   11 06         EDIGS	DW	DOCOL
+   1868   3c 05         	DW	DROP
+   186a   3c 05         	DW	DROP
+   186c   de 07         	DW	HLD
+   186e   97 05         	DW	AT
+   1870   d2 0c         	DW	PAD
+   1872   2d 05         	DW	OVER
+   1874   47 08         	DW	SUBB
+   1876   47 04         	DW	SEMIS
+                        ;
+   1878   84            	DB	84H	; SIGN
+   1879   53 49 47      	DB	'SIG'
+   187c   ce            	DB	'N'+80H
+   187d   61 18         	DW	EDIGS-5
+   187f   11 06         SIGN	DW	DOCOL
+   1881   b1 08         	DW	ROT
+   1883   b7 04         	DW	ZLESS
+   1885   92 01         	DW	ZBRAN	; IF
+   1887   08 00         	DW	SIGN1-$
+   1889   56 01         	DW	LIT
+   188b   2d 00         	DW	2DH
+   188d   ba 0c         	DW	HOLD	; ENDIF
+   188f   47 04         SIGN1	DW	SEMIS
+                        ;
+   1891   81            	DB	81H	; #
+   1892   a3            	DB	'#'+80H
+   1893   78 18         	DW	SIGN-7
+   1895   11 06         DIG	DW	DOCOL
+   1897   b2 07         	DW	BASE
+   1899   97 05         	DW	AT
+   189b   17 12         	DW	MSMOD
+   189d   b1 08         	DW	ROT
+   189f   56 01         	DW	LIT
+   18a1   09 00         	DW	9
+   18a3   2d 05         	DW	OVER
+   18a5   61 08         	DW	LESS
+   18a7   92 01         	DW	ZBRAN	; IF
+   18a9   08 00         	DW	DIG1-$
+   18ab   56 01         	DW	LIT
+   18ad   07 00         	DW	7
+   18af   c9 04         	DW	PLUS	; ENDIF
+   18b1   56 01         DIG1	DW	LIT
+   18b3   30 00         	DW	30H
+   18b5   c9 04         	DW	PLUS
+   18b7   ba 0c         	DW	HOLD
+   18b9   47 04         	DW	SEMIS
+                        ;
+   18bb   82            	DB	82H	; #S
+   18bc   23            	DB	'#'
+   18bd   d3            	DB	'S'+80H
+   18be   91 18         	DW	DIG-4
+   18c0   11 06         DIGS	DW	DOCOL
+   18c2   95 18         DIGS1	DW	DIG	; BEGIN
+   18c4   2d 05         	DW	OVER
+   18c6   2d 05         	DW	OVER
+   18c8   d5 03         	DW	ORR
+   18ca   a3 04         	DW	ZEQU
+   18cc   92 01         	DW	ZBRAN	; UNTIL
+   18ce   f4 ff         	DW	DIGS1-$
+   18d0   47 04         	DW	SEMIS
+                        ;
+   18d2   83            	DB	83H	; D.R
+   18d3   44 2e         	DB	'D.'
+   18d5   d2            	DB	'R'+80H
+   18d6   bb 18         	DW	DIGS-5
+   18d8   11 06         DDOTR	DW	DOCOL
+   18da   72 04         	DW	TOR
+   18dc   49 05         	DW	SWAP
+   18de   2d 05         	DW	OVER
+   18e0   3b 11         	DW	DABS
+   18e2   57 18         	DW	BDIGS
+   18e4   c0 18         	DW	DIGS
+   18e6   7f 18         	DW	SIGN
+   18e8   66 18         	DW	EDIGS
+   18ea   88 04         	DW	FROMR
+   18ec   2d 05         	DW	OVER
+   18ee   47 08         	DW	SUBB
+   18f0   3a 18         	DW	SPACS
+   18f2   fa 0a         	DW	TYPE
+   18f4   47 04         	DW	SEMIS
+                        ;
+   18f6   82            	DB	82H	; .R
+   18f7   2e            	DB	'.'
+   18f8   d2            	DB	'R'+80H
+   18f9   d2 18         	DW	DDOTR-6
+   18fb   11 06         DOTR	DW	DOCOL
+   18fd   72 04         	DW	TOR
+   18ff   f3 10         	DW	STOD
+   1901   88 04         	DW	FROMR
+   1903   d8 18         	DW	DDOTR
+   1905   47 04         	DW	SEMIS
+                        ;
+   1907   82            	DB	82H	; D.
+   1908   44            	DB	'D'
+   1909   ae            	DB	'.'+80H
+   190a   f6 18         	DW	DOTR-5
+   190c   11 06         DDOT	DW	DOCOL
+   190e   8f 06         	DW	ZERO
+   1910   d8 18         	DW	DDOTR
+   1912   c1 08         	DW	SPACE
+   1914   47 04         	DW	SEMIS
+                        ;
+   1916   81            	DB	81H	; .
+   1917   ae            	DB	'.'+80H
+   1918   07 19         	DW	DDOT-5
+   191a   11 06         DOT	DW	DOCOL
+   191c   f3 10         	DW	STOD
+   191e   0c 19         	DW	DDOT
+   1920   47 04         	DW	SEMIS
+                        ;
+   1922   81            	DB	81H	; ?
+   1923   bf            	DB	'?'+80H
+   1924   16 19         	DW	DOT-4
+   1926   11 06         QUES	DW	DOCOL
+   1928   97 05         	DW	AT
+   192a   1a 19         	DW	DOT
+   192c   47 04         	DW	SEMIS
+                        ;
+   192e   82            	DB	82H	; U.
+   192f   55            	DB	'U'
+   1930   ae            	DB	'.'+80H
+   1931   22 19         	DW	QUES-4
+   1933   11 06         UDOT	DW	DOCOL
+   1935   8f 06         	DW	ZERO
+   1937   0c 19         	DW	DDOT
+   1939   47 04         	DW	SEMIS
+                        ;
+   193b   85            	DB	85H	; VLIST
+   193c   56 4c 49 53   	DB	'VLIS'
+   1940   d4            	DB	'T'+80H
+   1941   2e 19         	DW	UDOT-5
+   1943   11 06         VLIST	DW	DOCOL
+   1945   56 01         	DW	LIT
+   1947   80 00         	DW	80H
+   1949   6e 07         	DW	OUTT
+   194b   ce 05         	DW	STORE
+   194d   90 07         	DW	CONT
+   194f   97 05         	DW	AT
+   1951   97 05         	DW	AT
+   1953   6e 07         VLIS1	DW	OUTT	; BEGIN
+   1955   97 05         	DW	AT
+   1957   ba 06         	DW	CSLL
+   1959   a3 08         	DW	GREAT
+   195b   92 01         	DW	ZBRAN	; IF
+   195d   0a 00         	DW	VLIS2-$
+   195f   10 03         	DW	CR
+   1961   8f 06         	DW	ZERO
+   1963   6e 07         	DW	OUTT
+   1965   ce 05         	DW	STORE	; ENDIF
+   1967   56 05         VLIS2	DW	DUP
+   1969   48 0e         	DW	IDDOT
+   196b   c1 08         	DW	SPACE
+   196d   c1 08         	DW	SPACE
+   196f   50 09         	DW	PFA
+   1971   1c 09         	DW	LFA
+   1973   97 05         	DW	AT
+   1975   56 05         	DW	DUP
+   1977   a3 04         	DW	ZEQU
+   1979   03 03         	DW	QTERM
+   197b   d5 03         	DW	ORR
+   197d   92 01         	DW	ZBRAN	; UNTIL
+   197f   d4 ff         	DW	VLIS1-$
+   1981   3c 05         	DW	DROP
+   1983   47 04         	DW	SEMIS
+                        ;
+                        ;------ EXIT CP/M  -----------------------
+                        ;
+   1985   83            	DB	83H	; BYE
+   1986   42 59         	DB	'BY'
+   1988   c5            	DB	'E'+80H
+   1989   3b 19         	DW	VLIST-8
+   198b   8d 19         BYE	DW	$+2
+   198d   c3 00 00      	JMP	0
+                        ;-----------------------------------------------
+                        ;
+   1990   84            	DB	84H	; LIST
+   1991   4c 49 53      	DB	'LIS'
+   1994   d4            	DB	'T'+80H
+   1995   85 19         	DW	BYE-6
+   1997   11 06 6c 0a   LIST	DW	DOCOL,DEC
+   199b   10 03 56 05   	DW	CR,DUP
+   199f   77 07 ce 05   	DW	SCR,STORE
+   19a3   5b 0b         	DW	PDOTQ
+   19a5   06 53 43 52   	DB	6,'SCR # '
+   19a9   20 23 20      
+   19ac   1a 19         	DW	DOT
+   19ae   56 01 10 00   	DW	LIT,10H
+   19b2   8f 06 ef 01   	DW	ZERO,XDO
+   19b6   10 03 0b 02   LIST1	DW	CR,IDO
+   19ba   56 01 03 00   	DW	LIT,3
+   19be   fb 18 c1 08   	DW	DOTR,SPACE
+   19c2   0b 02 77 07   	DW	IDO,SCR
+   19c6   97 05 5c 12   	DW	AT,DLINE
+   19ca   03 03         	DW	QTERM		; ?TERMINAL
+   19cc   92 01 06 00   	DW	ZBRAN,LIST2-$	; IF
+   19d0   5e 04         	DW	LEAVE		; LEAVE
+   19d2   a8 01 e4 ff   LIST2	DW	XLOOP,LIST1-$	; ENDIF
+   19d6   10 03 47 04   	DW	CR,SEMIS
+                        ;
+   19da   85            	DB	85H	; INDEX
+   19db   49 4e 44 45   	DB	'INDE'
+   19df   d8            	DB	'X'+80H
+   19e0   90 19         	DW	LIST-7
+   19e2   11 06         INDEX	DW	DOCOL
+   19e4   56 01 0c 00   	DW	LIT,FF
+   19e8   e0 02 10 03   	DW	EMIT,CR
+   19ec   e7 07 49 05   	DW	ONEP,SWAP
+   19f0   ef 01         	DW	XDO
+   19f2   10 03 0b 02   INDE1	DW	CR,IDO
+   19f6   56 01 03 00   	DW	LIT,3
+   19fa   fb 18 c1 08   	DW	DOTR,SPACE
+   19fe   8f 06 0b 02   	DW	ZERO,IDO
+   1a02   5c 12 03 03   	DW	DLINE,QTERM
+   1a06   92 01 06 00   	DW	ZBRAN,INDE2-$
+   1a0a   5e 04         	DW	LEAVE
+   1a0c   a8 01 e6 ff   INDE2	DW	XLOOP,INDE1-$
+   1a10   47 04         	DW	SEMIS
+                        ;
+   1a12   85            	DB	85H	; TRIAD
+   1a13   54 52 49 41   	DB	'TRIA'
+   1a17   c4            	DB	'D'+80H
+   1a18   da 19         	DW	INDEX-8
+   1a1a   11 06         TRIAD	DW	DOCOL
+   1a1c   56 01 0c 00   	DW	LIT,FF
+   1a20   e0 02         	DW	EMIT
+   1a22   56 01 03 00   	DW	LIT,3
+   1a26   d4 11         	DW	SLASH
+   1a28   56 01 03 00   	DW	LIT,3
+   1a2c   b5 11         	DW	STAR
+   1a2e   56 01 03 00   	DW	LIT,3
+   1a32   2d 05 c9 04   	DW	OVER,PLUS
+   1a36   49 05 ef 01   	DW	SWAP,XDO
+   1a3a   10 03 0b 02   TRIA1	DW	CR,IDO
+   1a3e   97 19         	DW	LIST
+   1a40   03 03         	DW	QTERM		; ?TERMINAL
+   1a42   92 01 06 00   	DW	ZBRAN,TRIA2-$	; IF
+   1a46   5e 04         	DW	LEAVE		; LEAVE
+   1a48   a8 01 f2 ff   TRIA2	DW	XLOOP,TRIA1-$	; ENDIF
+   1a4c   10 03         	DW	CR
+   1a4e   56 01 0f 00   	DW	LIT,15
+   1a52   70 12 10 03   	DW	MESS,CR
+   1a56   47 04         	DW	SEMIS
+                        ;
+   1a58   84            	DB	84H	; .CPU
+   1a59   2e 43 50      	DB	'.CP'
+   1a5c   d5            	DB	'U'+80H
+   1a5d   12 1a         	DW	TRIAD-8
+   1a5f   11 06         DOTCPU	DW	DOCOL
+   1a61   b2 07 97 05   	DW	BASE,AT
+   1a65   56 01 24 00   	DW	LIT,36
+   1a69   b2 07 ce 05   	DW	BASE,STORE
+   1a6d   56 01 22 00   	DW	LIT,22H
+   1a71   f8 06 b4 05   	DW	PORIG,TAT
+   1a75   0c 19         	DW	DDOT
+   1a77   b2 07 ce 05   	DW	BASE,STORE
+   1a7b   47 04         	DW	SEMIS
+                        ;
+   1a7d   84            	DB	84H	; TASK
+   1a7e   54 41 53      	DB	'TAS'
+   1a81   cb            	DB	'K'+80H
+   1a82   58 1a         	DW	DOTCPU-7
+   1a84   11 06         TASK	DW	DOCOL
+   1a86   47 04         	DW	SEMIS
+                        ;
+   1a88                 INITDP:	DS	EM-$	;CONSUME MEMORY TO LIMIT
+                        ;
+                        	PAGE
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+                        ;
+                        ;		MEMORY MAP
+                        ;	( THE FOLLOWING EQUATES ARE NOT REFERENCED ELSEWHERE )
+                        ;
+                        ;		LOCATION	CONTENTS
+                        ;		--------	--------
+   0100                 MCOLD	EQU 	ORIG		;JMP TO COLD START
+   0104                 MWARM	EQU	ORIG+4		;JMP TO WARM START
+   0108                 MA2	EQU	ORIG+8		;COLD START PARAMETERS
+   0126                 MUP	EQU	UP		;USER VARIABLES' BASE 'REG'
+   0128                 MRP	EQU	RPP		;RETURN STACK 'REGISTER'
+                        ;
+   012a                 MBIP	EQU	BIP		;DEBUG SUPPORT
+   0143                 MDPUSH	EQU	DPUSH		;ADDRESS INTERPRETER
+   0144                 MHPUSH	EQU	HPUSH
+   0145                 MNEXT	EQU	NEXT
+                        ;
+   0150                 MDP0	EQU	DP0		;START FORTH DICTIONARY
+   12d2                 MDIO	EQU	DRIVE		  ;CP/M DISK INTERFACE
+   1643                 MCIO	EQU	EPRINT		  ;CONSOLE & PRINTER INTERFACE
+   1a88                 MIDP	EQU	INITDP		;END INITIAL FORTH DICTIONARY
+                        ;				  = COLD (DP) VALUE
+                        ;				  = COLD (FENCE) VALUE
+                        ;				  |  NEW
+                        ;				  |  DEFINITIONS
+                        ;				  V
+                        ;
+                        ;				  ^
+                        ;				  |  DATA
+                        ;				  |  STACK
+   3b00                 MIS0	EQU	INITS0		;  = COLD (SP) VALUE = (S0)
+                        ;				   = (TIB)
+                        ;				  |  TERMINAL INPUT
+                        ;				  |  BUFFER
+                        ;				  V
+                        ;
+                        ;				  ^
+                        ;				  |  RETURN
+                        ;				  |  STACK
+   3ba0                 MIR0	EQU	INITR0		;START USER VARIABLES
+                        ;				  = COLD (RP) VALUE = (R0)
+                        ;				  = (UP)
+                        ;				;END USER VARIABLES
+   3be0                 MFIRST	EQU	BUF1		;START DISK BUFFERS
+                        ;				  = FIRST
+   3fff                 MEND	EQU	EM-1		;END DISK BUFFERS
+   4000                 MLIMIT	EQU	EM		;LAST MEMORY LOC USED + 1
+                        ;				  = LIMIT
+                        ;
+                        ;
+   0100                 	END	ORIG
+8080 FIG-FORTH 1.1 VERSION A0 17SEP79
+
+0020  ABL           1058  ABORT         112c  ABS           000d  ACR       
+002e  ADOT          17c0  AGAIN         0813  ALLOT         03c3  ANDD      
+1627  ARROW         0597  AT            1715  BACK          07b2  BASE      
+06de  BBUF          0ed7  BCOMP         1857  BDIGS         1727  BEGIN     
+0007  BELL          012a  BIP           06b0  BL            0cab  BLANK     
+075d  BLK           1471  BLOC1         143f  BLOC2         1459  BLOC3     
+1421  BLOCK         0080  BPS           017a  BRAN          017c  BRAN1     
+013a  BREAK         06ea  BSCR          007f  BSIN          0008  BSOUT     
+3be0  BUF1          13e3  BUFF1         1409  BUFF2         13d9  BUFFE     
+0ab0  BUILD         198b  BYE           05a6  CAT           0830  CCOMM     
+092c  CFA           164e  CIN           108f  CLD           1099  CLD1      
+0327  CMOV1         032c  CMOV2         031d  CMOVE         0084  CO        
+10a2  COLD          05fd  COLON         081f  COMMA         0a0b  COMP      
+0649  CON           0790  CONT          0ae7  COUNT         1657  COUT      
+1677  CPOU1         1667  CPOUT         0310  CR            0e95  CREA1     
+0e7f  CREAT         06ba  CSLL          07cd  CSPP          1645  CSTAT     
+05dd  CSTOR         079d  CURR          113b  DABS          190c  DDOT      
+18d8  DDOTR         08d0  DDUP          08da  DDUP1         0a6c  DEC       
+100a  DEFIN         1325  DENSTY        0df9  DFIN1         0dd9  DFIND     
+1895  DIG           18b1  DIG1          0235  DIGI1         0240  DIGI2     
+021f  DIGIT         18c0  DIGS          18c2  DIGS1         0010  DLE       
+125c  DLINE         0f20  DLIT1         0f10  DLITE         050f  DMINU     
+175f  DO            0611  DOCOL         0653  DOCON         0acc  DODOE     
+0ac0  DOES          191a  DOT           1a5f  DOTCPU        0b74  DOTQ      
+0b94  DOTQ1         0b9c  DOTQ2         18fb  DOTR          067f  DOUSE     
+066d  DOVAR         0fe2  DOVOC         0745  DP            0150  DP0       
+07bb  DPL           04d6  DPLUS         111a  DPM           1124  DPM1      
+0143  DPUSH         12d2  DRIVE         13c6  DRON1         13ca  DRON2     
+13b4  DRONE         053c  DROP          13a4  DRZER         1336  DSKERR    
+0b30  DTRA1         0b4a  DTRA2         0b4e  DTRA3         0b28  DTRAI     
+0556  DUP           1866  EDIGS         1807  ELSEE         4000  EM        
+02e0  EMIT          029c  ENCL          02a6  ENCL1         02be  ENCL2     
+02ca  ENCL3         02d1  ENCL4         17b2  ENDD          1739  ENDIFF    
+1643  EPRINT        0855  EQUAL         0c9a  ERASEE        0e21  ERRO1     
+0e40  ERRO2         0e13  ERROR         016b  EXEC          0bb1  EXPE1     
+0beb  EXPE2         0c11  EXPE3         0c03  EXPE4         0c05  EXPE5     
+0be3  EXPE6         0be7  EXPE7         0ba7  EXPEC         073d  FENCE     
+000c  FF            0001  FIGREL        0001  FIGREV        0c7a  FILL      
+0c82  FILL1         0c8e  FILL2         06c6  FIRST         07c4  FLD       
+15e2  FLUS1         15d8  FLUSH         16d8  FORG          0ff2  FORTH     
+0488  FROMR         08a3  GREAT         0803  HERE          0a56  HEX       
+07de  HLD           0cba  HOLD          0144  HPUSH         0e48  IDDOT     
+020b  IDO           17f0  IFF           0fa9  IMMED         19f2  INDE1     
+1a0c  INDE2         19e2  INDEX         1a88  INITDP        3ba0  INITR0    
+3b00  INITS0        0765  INN           0f5d  INTE1         0f7f  INTE2     
+0f75  INTE3         0f79  INTE4         0f99  INTE5         0f93  INTE6     
+0f97  INTE7         0f5b  INTER         1479  IOS           0080  KBBUF     
+0006  KCIN          0009  KCOUT         0003  KCSTAT        02f2  KEY       
+000c  KPOUT         090c  LATES         0a21  LBRAC         045e  LEAVE     
+086d  LES1          0878  LES2          0861  LESS          000a  LF        
+091c  LFA           06d2  LIMIT         1997  LIST          19b6  LIST1     
+19d2  LIST2         0156  LIT           0f03  LITE1         0ef3  LITER     
+15f5  LOAD          1772  LOOP          0108  MA2           115f  MAX       
+116b  MAX1          012a  MBIP          1643  MCIO          0100  MCOLD     
+12d2  MDIO          0150  MDP0          0143  MDPUSH        3fff  MEND      
+1270  MESS          1296  MESS1         1292  MESS2         12a1  MESS3     
+3be0  MFIRST        0144  MHPUSH        1a88  MIDP          1149  MIN       
+1155  MIN1          04f9  MINUS         3ba0  MIR0          3b00  MIS0      
+4000  MLIMIT        0145  MNEXT         11e4  MODD          0358  MPYX      
+035d  MPYX1         0365  MPYX2         0128  MRP           118f  MSLAS     
+1217  MSMOD         1174  MSTAR         1390  MTBUF         0126  MUP       
+0104  MWARM         0002  MXDRV         0008  NBUF          0145  NEXT      
+014b  NEXT1         093a  NFA           1317  NOBUF         063a  NOOP      
+0001  NSCR          0c3b  NULL          0c6d  NULL1         0c69  NULL2     
+0c71  NULL3         0d81  NUMB          0d9f  NUMB1         0dc5  NUMB2     
+0dcf  NUMB3         0783  OFSET         0697  ONE           07e7  ONEP      
+0100  ORIG          03d5  ORR           076e  OUTT          052d  OVER      
+0e05  PABOR         0cd2  PAD           101a  PAREN         1341  PBUF      
+1357  PBUF1         16aa  PCR           0b5b  PDOTQ         169e  PEMIT     
+0950  PFA           0250  PFIN1         0259  PFIN2         0278  PFIN3     
+027b  PFIN4         0281  PFIN5         0269  PFIN6         024d  PFIND     
+1686  PKEY          1698  PKEY1         1236  PLINE         1788  PLOOP     
+04c9  PLUS          1108  PM            1112  PM1           0d38  PNUM1     
+0d74  PNUM2         0d6e  PNUM3         0d36  PNUMB         06f8  PORIG     
+1660  POUT          1683  PQTE1         1678  PQTER         12fd  PREV      
+0a82  PSCOD         0572  PSTOR         12a8  PTAT          12bc  PTSTO     
+0992  QCOMP         09d4  QCSP          0978  QERR          0986  QERR1     
+0988  QERR2         09aa  QEXEC         09f1  QLOAD         09c1  QPAIR     
+0f2b  QSTAC         0303  QTERM         0c23  QUERY         1926  QUES      
+102b  QUIT          1035  QUIT1         104c  QUIT2         0a2f  RBRAC     
+0024  RDSEC         17d7  REPEA         0027  RITSEC        07d5  RNUM      
+08b1  ROT           0421  RPAT          0128  RPP           042f  RPSTO     
+049c  RR            1588  RSLW          15a2  RSLW1         15b4  RSLW2     
+15b6  RSLW3         00a0  RTS           0710  RZERO         0777  SCR       
+0965  SCSP          12dc  SEC           1556  SECRD         1572  SECWT     
+0625  SEMI          0aa2  SEMI1         0a98  SEMIC         0447  SEMIS     
+0021  SETDMA        14ba  SETDRV        0018  SETDSK        1487  SETIO     
+001e  SETSEC        001b  SETTRK        187f  SIGN          188f  SIGN1     
+11d4  SLASH         11c4  SLMOD         0a44  SMUDG         08c1  SPACE     
+183a  SPACS         03fb  SPAT          1850  SPAX1         184a  SPAX2     
+130b  SPBLK         07d2  SPDRV1        0fa4  SPDRV2        040a  SPSTO     
+001a  SPT1          0034  SPT2          1205  SSLA          11f4  SSMOD     
+083c  SSUB          11b5  STAR          07a8  STATE         10f3  STOD      
+1100  STOD1         05ce  STORE         0847  SUBB          0549  SWAP      
+0707  SZERO         1a84  TASK          05b4  TAT           0564  TDUP      
+1754  THEN          06a7  THREE         071a  TIB           16bf  TICK      
+012c  TNEXT         013d  TNEXT1        0589  TOGGL         0472  TOR       
+12e8  TRACK         08e7  TRAV          08eb  TRAV1         1a3a  TRIA1     
+1a48  TRIA2         1a1a  TRIAD         004d  TRKS1         004d  TRKS2     
+14fd  TSCAL1        1503  TSCAL2        1533  TSCAL3        1539  TSCAL4    
+14d5  TSCALC        1515  TSCALS        05ea  TSTOR         069f  TWO       
+07f4  TWOP          0afa  TYPE          0b18  TYPE1         0b0a  TYPE2     
+0b1a  TYPE3         1933  UDOT          0899  ULES1         089d  ULES2     
+0883  ULESS         179e  UNTIL         0126  UP            136a  UPDAT     
+0040  US            12f2  USE           0679  USER          038c  USLA1     
+038e  USLA2         0397  USLA3         03a6  USLA4         03b1  USLA5     
+03b2  USLA6         03b7  USLA7         036f  USLAS         0000  USRVER    
+033a  USTAR         0667  VAR           1953  VLIS1         1967  VLIS2     
+1943  VLIST         0fc2  VOCAB         0753  VOCL          1089  WARM      
+0732  WARN          1829  WHILE         0725  WIDTH         0ce5  WORD      
+0cf9  WORD1         0cfd  WORD2         107a  WRM           1080  WRM1      
+01ef  XDO           01ad  XLOO1         01c7  XLOO2         01cc  XLOO3     
+01a8  XLOOP         03e8  XORR          01e2  XPLOO         0192  ZBRAN     
+04a3  ZEQU          04af  ZEQU1         068f  ZERO          04c2  ZLES1     
+04b7  ZLESS         
+
